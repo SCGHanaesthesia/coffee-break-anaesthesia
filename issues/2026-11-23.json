@@ -1,0 +1,327 @@
+{
+  "id": "2026-11-23",
+  "number": 7,
+  "title": "Hold the ACE inhibitor, rethink opioid-free, and lignocaine ampoules go short",
+  "published": "2026-11-23T06:12:56+08:00",
+  "window": {
+    "from": "2026-11-10",
+    "to": "2026-11-23"
+  },
+  "readMinutes": 10,
+  "tldr": [
+    "Withholding the morning ACE inhibitor or ARB cut intraoperative hypotension in 60–80-year-olds (BMJ RCT, n=2,012: 31.2% vs 45.5%), with no difference in 30-day complications or death.",
+    "Opioid-free anaesthesia for lap chole improved the analgesia score by only 1.3 points against a 3-point threshold (Anaesthesia RCT, n=315), though hypotension and PONV were less common. Perth's HYPE roxadustat pilot also landed in BJA.",
+    "Supply: Xylocaine 2% 20 mL ampoules are out until 22 Dec, Remifentanil-AFT until mid-January, and Viatris remifentanil and B. Braun 50 mL propofol are expected to be short from mid-December. Palexia IR 50 mg is critically short, and GE is correcting Carestation 850 vaporiser delivery."
+  ],
+  "sections": [
+    {
+      "id": "research",
+      "title": "Research",
+      "items": [
+        {
+          "id": "withhold-acei-arb-older-hypotension",
+          "title": "Withholding the morning ACE inhibitor or ARB cuts intraoperative hypotension in older patients",
+          "source": "BMJ",
+          "date": "2026-11-11",
+          "tags": [
+            "Periop medicine",
+            "Pharmacology"
+          ],
+          "design": "Multicentre double-blind placebo-controlled RCT (5 Chinese hospitals) · n=2,012 aged 60–80",
+          "finding": "Patients on long-term ACE inhibitors or ARBs having non-cardiac surgery under GA took either their usual dose or an identical placebo on the morning of surgery. Hypotension needing treatment (MAP below 65 mmHg or a fall of 30% or more) occurred in 31.2% (314/1,008) when the drug was withheld vs 45.5% (457/1,004) when it was continued, and vasopressor use fell from 41.1% to 28.5%. Postoperative hypotension, 30-day complications and mortality didn't differ.",
+          "trust": "Strong design for the primary outcome, which is a surrogate. Older Chinese patients having moderate-length surgery, with only 30-day follow-up, so it can't settle whether withholding changes harder outcomes.",
+          "soWhat": "Adds blinded RCT evidence to the usual advice to withhold ACE inhibitors and ARBs on the morning of surgery. It supports current practice rather than proving that less hypotension means fewer complications.",
+          "verdict": "reassure",
+          "url": "https://doi.org/10.1136/bmj-2026-101087"
+        },
+        {
+          "id": "ofa-lap-chole-multicentre",
+          "title": "Opioid-free anaesthesia for lap chole: less hypotension and PONV, no meaningful analgesic gain",
+          "source": "Anaesthesia",
+          "date": "2026-11-20",
+          "tags": [
+            "Pain",
+            "Pharmacology"
+          ],
+          "design": "Multicentre RCT · n=315",
+          "finding": "Adults having elective laparoscopic cholecystectomy received dexmedetomidine and esketamine with sevoflurane, or sufentanil with sevoflurane. The Overall Benefit of Analgesia Score (0–28, lower is better) averaged 2.2 vs 3.4, an adjusted difference of −1.3 (95% CI −1.8 to −0.8), well short of the 3-point difference the authors set as clinically relevant. Intraoperative hypotension (RR 0.55) and PONV (RR 0.69) were less common with opioid-free anaesthesia, and chronic pain at 90 days didn't differ.",
+          "trust": "Reasonable size and multicentre. The hypotension and PONV benefits are secondary outcomes, and the opioid-free recipe (esketamine) isn't one Australian practice uses routinely.",
+          "soWhat": "Opioid-free anaesthesia didn't deliver better analgesia for a short, low-pain operation. If you use it, it's for PONV or haemodynamic reasons, not pain.",
+          "verdict": "reassure",
+          "url": "https://doi.org/10.1111/anae.70462"
+        },
+        {
+          "id": "hype-roxadustat-pilot",
+          "title": "HYPE: preoperative roxadustat looks feasible in a Perth pilot",
+          "source": "BJA",
+          "date": "2026-11-20",
+          "tags": [
+            "Periop medicine",
+            "Pharmacology"
+          ],
+          "design": "Single-centre double-blind placebo-controlled phase 2a RCT · n=150",
+          "finding": "Adults booked for major elective non-cardiac surgery received roxadustat 100 mg (three alternate-day doses, the last on the morning of surgery) or placebo. At least one preoperative adverse event occurred in 28% vs 27% (OR 1.03, 95% CI 0.50–2.12), postoperative complications were similar (OR 1.03, 0.51–2.10), and recruitment ran at about 90 patients a year with no serious adverse reactions.",
+          "trust": "A feasibility pilot that wasn't powered for efficacy, with wide confidence intervals. Its job was to show a bigger trial can be done.",
+          "soWhat": "Local interest (Toner, Corcoran and colleagues, ANZCA-funded). Not a reason to prescribe roxadustat before surgery, but watch for the definitive trial.",
+          "verdict": "know",
+          "url": "https://doi.org/10.1016/j.bja.2026.10.007"
+        },
+        {
+          "id": "etomidate-propofol-mortality",
+          "title": "Etomidate induction linked to higher 30-day mortality, with big caveats",
+          "source": "Anesthesia & Analgesia",
+          "date": "2026-11-20",
+          "tags": [
+            "Pharmacology",
+            "Periop medicine"
+          ],
+          "design": "Retrospective single-system cohort, propensity-matched · n=155,667 (3,832 matched pairs)",
+          "finding": "In the matched cohort, 30-day mortality was 5.9% after etomidate vs 4.1% after propofol (adjusted OR 1.43, 95% CI 1.14–1.78), with more sepsis, AKI and cardiogenic shock. Post-induction hypotension was less common with etomidate (adjusted OR 0.40).",
+          "trust": "Weak for causation. Etomidate is given to sicker, less stable patients and matching on recorded variables can't fully correct that; the authors themselves urge caution.",
+          "soWhat": "Doesn't overturn the RCT evidence, but adds to unease about etomidate. Keep using it when the haemodynamic case is clear rather than by habit.",
+          "verdict": "know",
+          "url": "https://doi.org/10.1213/ANE.0000000000008407"
+        },
+        {
+          "id": "ibuprofen-aki-inpatients",
+          "title": "Ibuprofen vs oxycodone in hospital: more AKI, especially after surgery",
+          "source": "JAMA Network Open",
+          "date": "2026-11-10",
+          "tags": [
+            "Pain",
+            "Periop medicine"
+          ],
+          "design": "Retrospective active-comparator cohort (3 US hospitals, 2004–17) · n=78,656",
+          "finding": "Inpatients started on ibuprofen or oxycodone for acute pain were compared after weighting. Ibuprofen was associated with more AKI (IRR 1.22, 95% CI 1.09–1.38) and more stage 2–3 AKI (IRR 1.36). The association was strongest postoperatively (IRR 1.70, 1.28–2.27) and in critically ill patients, and absent in a low-risk subset.",
+          "trust": "Moderate. Old data from one health system, no information on hypotension or volume status, and no paracetamol comparator.",
+          "soWhat": "NSAIDs remain useful, but be more selective after surgery in patients with other renal insults (hypotension, contrast, sepsis, ICU).",
+          "verdict": "consider",
+          "url": "https://doi.org/10.1001/jamanetworkopen.2026.42745"
+        },
+        {
+          "id": "perfusion-index-mortality",
+          "title": "Low intraoperative perfusion index tracks with 30-day mortality",
+          "source": "BJA",
+          "date": "2026-11-20",
+          "tags": [
+            "Periop medicine"
+          ],
+          "design": "Multicentre EHR cohort · 540,101 non-cardiac procedures under GA",
+          "finding": "Time spent with a pulse-oximeter perfusion index below 1.5 was summed for each case. At the 95th percentile of exposure, 30-day mortality was more than doubled compared with no exposure (adjusted OR 2.18, 95% CI 1.98–2.40).",
+          "trust": "An association only. Perfusion index is affected by temperature, vasoconstriction and probe position, and nobody has yet shown that treating it helps.",
+          "soWhat": "A persistently low perfusion index is a free warning sign on the monitor you already have. It's not yet a treatment target.",
+          "verdict": "know",
+          "url": "https://doi.org/10.1016/j.bja.2026.10.008"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety & supply",
+      "items": [
+        {
+          "id": "intersurgical-smoothbore-breathing-tubes",
+          "title": "FDA early alert: Intersurgical 22 mm Smoothbore breathing systems can disconnect",
+          "source": "FDA",
+          "date": "2026-11-10",
+          "tags": [
+            "Safety",
+            "Airway"
+          ],
+          "finding": "Intersurgical is removing certain lots of 22 mm Smoothbore breathing tubes and systems (heated-wire, bilevel and exhalation-valve systems) because too little solvent bonding means the soft connectors can detach, with loss of ventilation, hypoxia or death possible. No serious injuries had been reported as of 3 Nov; customers are told to stop using, quarantine and return affected lots.",
+          "soWhat": "This is a US notice and we didn't find a TGA equivalent, but Intersurgical circuits are common here. Worth asking biomedical engineering or procurement whether any listed REF numbers are in stock.",
+          "verdict": "act",
+          "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-intersurgical-inc-removes-22mm-smoothbore-breathing-tubes-and-systems"
+        },
+        {
+          "id": "carestation-850-vaporiser-correction",
+          "title": "GE Carestation 850: reduced agent delivery from the left-hand vaporiser",
+          "source": "Medsafe / Health Canada",
+          "date": "2026-11-10",
+          "dateNote": "NZ correction began 2 Nov; Health Canada posted its recall on 10 Nov",
+          "tags": [
+            "Safety"
+          ],
+          "finding": "GE Healthcare is correcting Carestation 850/850c anaesthesia machines because the vaporiser selector valve assembly can let the machine deliver a reduced concentration of volatile agent. Per Medsafe, this happens only when two vaporisers are fitted and the left-mounted one is selected, with a risk of movement or awareness. Health Canada lists it as a Type II recall. We found no TGA notice.",
+          "soWhat": "Carestations are common in Australian theatres. Ask biomedical engineering whether your 850s are affected, and until then keep an eye on end-tidal agent when using the left vaporiser on a two-vaporiser machine.",
+          "verdict": "act",
+          "url": "https://www.medsafe.govt.nz/hot/recalls/RecallDetail.asp?ID=37844"
+        },
+        {
+          "id": "lidocaine-remifentanil-propofol-shortages",
+          "title": "Shortages: lignocaine ampoules, remifentanil and 50 mL propofol",
+          "source": "TGA shortage database",
+          "date": "2026-11-11",
+          "dateNote": "TGA listings checked 23 Nov (newest update seen 13 Nov). Some of these entries date from late October but haven't featured here before.",
+          "tags": [
+            "Supply"
+          ],
+          "finding": "Xylocaine 2% 400 mg/20 mL ampoules (Aspen) are unavailable until 22 Dec, and Xylocaine 2% jelly is now listed as unavailable until 16 Dec (Issue 6 had 11 Dec). Xylocaine 1% with adrenaline 1:100,000 5 mL ampoules are listed as limited until 20 Nov, not yet marked resolved. Remifentanil-AFT 1 mg is unavailable until 16 Jan, and Remifentanil Viatris 1 mg is expected to be short from 11 Dec to 20 Jan. B. Braun's Propofol-Lipuro 1% 50 mL is expected to be short from 15 Dec to 27 Jan, on top of the 100 mL bottle being unavailable until 15 Jan. Metaraminol ARX 10 mg/1 mL is expected to be short from 15 Jan to 19 Feb. Alternative brands or strengths are listed for each.",
+          "soWhat": "Remifentanil and propofol together hit TIVA lists over the Christmas period. Check with theatre pharmacy which brands you'll be getting, and watch for unfamiliar lignocaine presentations.",
+          "verdict": "act",
+          "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/lidocaine%20hydrochloride"
+        },
+        {
+          "id": "palexia-ir-50-critical-shortage",
+          "title": "Palexia IR 50 mg tablets: critical shortage, shipment expected by 2 Dec",
+          "source": "ANZCA",
+          "date": "2026-11-20",
+          "tags": [
+            "Supply",
+            "Pain"
+          ],
+          "finding": "ANZCA, notified by the TGA, reports a critical shortage of Palexia IR tapentadol 50 mg tablets; other Palexia products aren't affected. Seqirus is working to get the next shipment in by 2 Dec, and the college warns of possible further interruption into the new year. Generic tapentadol was registered earlier in 2026, but its availability is unclear.",
+          "soWhat": "If tapentadol IR is on your discharge analgesia protocol, check with pharmacy before prescribing and have an alternative ready.",
+          "verdict": "act",
+          "url": "https://www.anzca.edu.au/news-and-safety-alerts/critical-medicine-shortage-%E2%80%93-palexia-ir-tapentadol-50mg-tablet"
+        },
+        {
+          "id": "sugammadex-update",
+          "title": "Sugammadex: Juno 500 mg expected short in January, Kabi 200 mg leaving",
+          "source": "TGA shortage database",
+          "date": "2026-11-09",
+          "dateNote": "Listings updated 9 Nov, after Issue 6 went out",
+          "tags": [
+            "Supply"
+          ],
+          "finding": "Sugammadex Juno 500 mg/5 mL is expected to be in short supply from 1 Jan to 5 Feb 2027 because other sponsors can't supply, and Sugammadex Kabi 200 mg/2 mL will be deleted from the market on 31 Mar 2027. Sugammadex ARX remains limited until 15 Jan, Accord is unavailable until 31 Mar 2027, and the Juno and Lupin 200 mg/2 mL products still leave the market on 31 Dec and 31 Jan. Alternative brands are listed.",
+          "soWhat": "The brand list keeps shrinking. Expect substitutions in January and keep neostigmine-based reversal familiar.",
+          "verdict": "act",
+          "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/sugammadex%20sodium"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "title": "Guidelines & news",
+      "items": [
+        {
+          "id": "anzca-specialist-inquiry-hearing",
+          "title": "ANZCA gives evidence to the specialist access and affordability inquiry",
+          "source": "ANZCA",
+          "date": "2026-11-20",
+          "tags": [
+            "Education"
+          ],
+          "finding": "ANZCA and FPM representatives, including Prof David Scott and Dr Dilip Kapur, appeared before the federal Standing Committee on Health, Aged Care and Disability at a public hearing at the Parliament of Victoria on 18 Nov. ANZCA's submission, one of more than 280, made 17 recommendations.",
+          "soWhat": "Fees and out-of-pocket costs for specialist care, anaesthesia included, are under parliamentary scrutiny. Worth reading the college submission before patients or colleagues ask about it.",
+          "verdict": "know",
+          "url": "https://www.anzca.edu.au/news-and-safety-alerts/specialist-access-and-affordability-inquiry-public-hearing-representation"
+        }
+      ]
+    }
+  ],
+  "quickHits": [
+    {
+      "text": "VILARE (Anaesthesia, 9 Nov, just before this window): in 1,001 intubations by supervised anaesthesia trainees, videolaryngoscopy raised first-attempt success from 70.2% to 79.2% (difference 9.0%, 95% CI 3.7–14.4).",
+      "source": "Anaesthesia",
+      "date": "2026-11-09",
+      "url": "https://doi.org/10.1111/anae.70456"
+    },
+    {
+      "text": "Pooling CloCeBa and SNAP (n=1,579), cefazolin was very likely non-inferior to flucloxacillin for MSSA bacteraemia mortality, with fewer stops for adverse events and less AKI.",
+      "source": "JAMA Network Open",
+      "date": "2026-11-12",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.43836"
+    },
+    {
+      "text": "A meta-analysis of 38 studies (n=7,494) found postoperative digital health follow-up cut readmissions (RR 0.85), but only when a clinician was actively involved.",
+      "source": "Anesthesiology",
+      "date": "2026-11-10",
+      "url": "https://doi.org/10.1097/ALN.0000000000006477"
+    },
+    {
+      "text": "In toddlers under propofol, an SEF95 of about 22 Hz suppressed the response to a pacifier in half, but laryngoscopy needed far lower values (ED50 10.3 Hz), so adult EEG targets don't transfer.",
+      "source": "BJA",
+      "date": "2026-11-16",
+      "url": "https://doi.org/10.1016/j.bja.2026.08.081"
+    },
+    {
+      "text": "POPPY: among UK day-case patients with 97-day data, 11.8% were taking opioids daily, more often after ENT, breast and orthopaedic surgery. Fewer than half returned that data.",
+      "source": "Anaesthesia",
+      "date": "2026-11-21",
+      "url": "https://doi.org/10.1111/anae.70447"
+    },
+    {
+      "text": "Postoperative delirium was linked to faster MRI-estimated brain ageing after surgery in an exploratory cohort of 287 older surgical patients.",
+      "source": "BJA",
+      "date": "2026-11-20",
+      "url": "https://doi.org/10.1016/j.bja.2026.09.025"
+    },
+    {
+      "text": "Dexamethasone Juno 4 mg/1 mL is back (resolved 9 Nov), but Marcain 0.5% 10 mL ampoules, due back on 10 Nov per Issue 6, are now listed until 19 Nov and still showed as unavailable on 23 Nov.",
+      "source": "TGA shortage database",
+      "date": "2026-11-10",
+      "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/bupivacaine%20hydrochloride"
+    },
+    {
+      "text": "Teleflex is removing Arrow PICC and CVC kits whose hydrophilic guidewire coating can clump and detach (FDA early alert 10 Nov; NZ recall from 11 Nov). Australian action not confirmed.",
+      "source": "Medsafe",
+      "date": "2026-11-11",
+      "url": "https://www.medsafe.govt.nz/hot/Recalls/RecallDetail.asp?ID=37934"
+    }
+  ],
+  "dates": [
+    {
+      "date": "2026-11-26",
+      "label": "ANZCA Perioperative Medicine SIG meeting, Hobart (26–28 Nov)"
+    },
+    {
+      "date": "2026-11-30",
+      "label": "Noradrenaline Juno 2 mg/2 mL deleted from the market"
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Palexia IR 50 mg next shipment expected"
+    },
+    {
+      "date": "2026-12-08",
+      "label": "ANZCA PS57 pilot feedback closes"
+    },
+    {
+      "date": "2026-12-09",
+      "label": "ANZCA 2027.1 Primary special consideration applications close"
+    },
+    {
+      "date": "2026-12-11",
+      "label": "Remifentanil Viatris 1 mg shortage expected to start (to 20 Jan)"
+    },
+    {
+      "date": "2026-12-13",
+      "label": "Medsurge magnesium sulfate 50% shortage expected to end"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Propofol-Lipuro 1% 50 mL shortage expected to start (to 27 Jan)"
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Xylocaine 2% jelly expected back"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "ANZCA 2027.1 Final special consideration applications close"
+    },
+    {
+      "date": "2026-12-21",
+      "label": "ANZCA PG21 pilot feedback closes; PG03 on 27 Dec and PG31 on 29 Dec"
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Xylocaine 2% 400 mg/20 mL ampoules expected back"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "Sugammadex Juno 200 mg/2 mL deleted from the market"
+    },
+    {
+      "date": "2027-01-01",
+      "label": "Sugammadex Juno 500 mg/5 mL shortage expected to start (to 5 Feb)"
+    },
+    {
+      "date": "2027-01-06",
+      "label": "ANZCA 2027.1 Primary exam applications close"
+    }
+  ],
+  "coverage": "Publisher sites, PubMed, Europe PMC, Crossref and doi.org couldn't be read this run, so no number was checked against a journal abstract page. Figures for the opioid-free, HYPE roxadustat, etomidate and perfusion-index papers, and the POPPY and delirium quick hits, come from abstract summaries on CurrentAnesthesia; the BMJ trial, ibuprofen, VILARE, SEF95 and cefazolin figures were cross-checked against press releases or secondary coverage. The BMJ trial's adjusted odds ratio couldn't be confirmed, so raw counts are given. Left out until the abstract can be read: PEPPER (NEJM, aspirin vs warfarin vs rivaroxaban after hip or knee replacement; secondary sources say aspirin wasn't non-inferior), CO-ROAM (oliceridine vs remifentanil in ventilated ICU patients, Intensive Care Medicine 10 Nov), a CJA multicentre RCT of lower FiO2 at emergence and lung ultrasound (17 Nov), and an Anaesthesia meta-analysis of converting labour epidurals for caesarean (20 Nov). The BJA vaping vs smoking cohort was first published in September and its matching has been criticised, so it's not included. The three items held over from Issue 6 (BJA esketamine after VATS, BJA fluid tolerance after GI surgery, A&A calls for help) still couldn't be found. Other FDA device notices (Heraeus guidewires, B. Braun Caresite connector) couldn't be confirmed. The TGA shortage listings show no last-updated dates and their newest update was 13 Nov. Issue 6 listed House inquiry submissions as closing on 27 Nov; the inquiry page says they closed on 16 Oct, though it still shows as accepting submissions, so that date has been dropped. No issue went out on 16 Nov, so this one covers two weeks."
+}
