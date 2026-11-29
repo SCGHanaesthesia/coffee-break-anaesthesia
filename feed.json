@@ -1,11 +1,361 @@
 {
  "schema": 1,
- "updated": "2026-11-23T06:12:56+08:00",
+ "updated": "2026-11-30T06:29:58+08:00",
  "app": {
   "latestVersion": 1,
   "apkUrl": "https://github.com/SCGHanaesthesia/coffee-break-anaesthesia/raw/main/app/coffee-break.apk"
  },
  "issues": [
+  {
+   "id": "2026-11-30",
+   "number": 8,
+   "title": "Ringer's or saline in septic shock, prilocaine for cerclage, and a Portex tube alert",
+   "published": "2026-11-30T06:29:58+08:00",
+   "window": {
+    "from": "2026-11-24",
+    "to": "2026-11-30"
+   },
+   "readMinutes": 10,
+   "tldr": [
+    "Sepsis fluids: FISSH found no mortality difference between Ringer's lactate and saline in septic shock (33.6% vs 33.0%, n=1,113). In PITSTOP, neither liberal ambulance fluids nor IM ceftriaxone in the ambulance cut hospital deaths.",
+    "Obstetric regional: spinal prilocaine got cerclage patients ready for discharge 74 minutes sooner than bupivacaine (PRILOCC, n=134). An Albury Wodonga audit found topping up a labour epidural converted to GA no more often than starting a fresh spinal (6.0% vs 8.3%).",
+    "Safety and supply: the FDA warns that some small uncuffed Portex tracheal tubes may be too soft and kink, with one death reported. Flumazenil-Baxter is out until 31 Jan, three sugammadex 200 mg brands are being discontinued, and Bricanyl terbutaline injection goes on 1 Dec."
+   ],
+   "sections": [
+    {
+     "id": "research",
+     "title": "Research",
+     "items": [
+      {
+       "id": "fissh-ringers-saline-septic-shock",
+       "title": "FISSH: Ringer's lactate or saline in septic shock made no difference to mortality",
+       "source": "Lancet Respiratory Medicine",
+       "date": "2026-11-24",
+       "tags": [
+        "Critical care",
+        "Fluids"
+       ],
+       "design": "Blinded RCT · 30 hospitals in Canada and Saudi Arabia · n=1,113",
+       "finding": "Adults with septic shock were randomised to Ringer's lactate or 0.9% saline in bags with opaque covers. 30-day in-hospital mortality was 33.6% vs 33.0% (RR 1.02, 95% CI 0.86–1.21), and AKI (KDIGO stage 2 or more, or RRT) was 40.8% vs 39.6%. Ringer's cut hyperchloraemia (42.2% vs 56.9%) and metabolic acidosis (32.1% vs 39.8%).",
+       "trust": "Moderate to high. It was blinded and multicentre, but powered for an 8-point mortality difference. Patients had about 1.5 L of saline before randomisation and were mostly medical, so a small effect, or one in surgical patients, can't be excluded.",
+       "soWhat": "Adds to BaSICS and PLUS: the choice between balanced crystalloid and saline in sepsis doesn't seem to move mortality. Using Ringer's or Hartmann's to avoid hyperchloraemia remains reasonable, but saline isn't dangerous when supply forces your hand.",
+       "verdict": "reassure",
+       "url": "https://doi.org/10.1016/S2213-2600(26)00347-4"
+      },
+      {
+       "id": "pitstop-prehospital-sepsis",
+       "title": "PITSTOP: neither ambulance fluids nor ambulance ceftriaxone reduced sepsis deaths",
+       "source": "JAMA",
+       "date": "2026-11-24",
+       "tags": [
+        "Critical care",
+        "Prehospital"
+       ],
+       "design": "2×2 factorial RCT · 4 Ontario paramedic services · n=1,646 (fluids) and 2,048 (antibiotics) analysed",
+       "finding": "Paramedics treating febrile, hypotensive adults with suspected sepsis gave up to 2 L of saline regardless of blood pressure, or fluid only if SBP was under 90. Hospital mortality was 18.0% vs 18.3% (RR 0.98, 95% CI 0.80–1.20). In the same trial, 1 g of IM ceftriaxone in the ambulance against placebo gave 18.0% vs 18.4% (RR 0.97, 0.81–1.17), with more drug-related adverse events (6.2% vs 1.5%).",
+       "trust": "Moderate. It was large and pragmatic, but clinicians weren't blinded to fluids, and detailed hospital charts were available for only about 78% of patients (mortality data were near-complete). The lower AKI rate with liberal fluid was post hoc and based on billing codes.",
+       "soWhat": "Supports giving fluid by response rather than by protocol, and shows that starting antibiotics in the ambulance didn't save lives here (results in a companion JAMA paper, doi 10.1001/jama.2026.25627). Relevant to ED handovers and to WA's long transfer times, though rural transfers weren't studied.",
+       "verdict": "know",
+       "url": "https://doi.org/10.1001/jama.2026.25614"
+      },
+      {
+       "id": "teach-telehealth-sat-sbt",
+       "title": "TEACH: tele-ICU prompts got sedation holds and breathing trials done",
+       "source": "JAMA",
+       "date": "2026-11-25",
+       "tags": [
+        "Critical care",
+        "Quality improvement"
+       ],
+       "design": "Cluster RCT · 12 Intermountain hospitals (Utah, Idaho) · 12,771 ventilated patients",
+       "finding": "Real-time tele-critical-care oversight of paired spontaneous awakening and breathing trials, plus audit and feedback, was compared with audit and feedback alone. From a baseline of 43.9%, adherence rose to 90.3% with telehealth vs 77.6% in control hospitals (OR 2.87), with about one more ventilator-free day (1.02 days, 95% CI 0.05–1.96). Hospital mortality, a secondary outcome, was lower (OR 0.68, 0.53–0.88).",
+       "trust": "Moderate. There were only 12 clusters in one integrated health system with strong QI infrastructure, and most of the effect came from five large intensivist-staffed hospitals. The mortality finding is secondary.",
+       "soWhat": "Getting the basics done reliably still pays. For ICUs with variable SAT/SBT compliance, a structured prompt and checking process may help more than another protocol document.",
+       "verdict": "know",
+       "url": "https://doi.org/10.1001/jama.2026.25197"
+      },
+      {
+       "id": "prilocc-prilocaine-cerclage",
+       "title": "PRILOCC: spinal prilocaine gets cerclage patients home over an hour sooner than bupivacaine",
+       "source": "Anaesthesia",
+       "date": "2026-11-26",
+       "tags": [
+        "Obstetric",
+        "Regional",
+        "Day surgery"
+       ],
+       "design": "Multicentre double-blind RCT · UK · n=134",
+       "finding": "Women having cervical cerclage received 2 mL of hyperbaric prilocaine 2% or hyperbaric bupivacaine 0.5%, each with fentanyl 15 µg. Full leg movement returned 40 minutes sooner with prilocaine (95% CI 21–60; 88 vs 129 min), and patients were ready for discharge 74 minutes sooner (38–108). Sensory regression, voiding and walking were all faster too.",
+       "trust": "Moderate. It was blinded and multicentre, but small, and it was powered for recovery time rather than block failure or transient neurological symptoms.",
+       "soWhat": "For short obstetric procedures under spinal, hyperbaric prilocaine is a well-tested way to shorten recovery and stay. Check local availability and whether it's on your hospital formulary.",
+       "verdict": "consider",
+       "url": "https://doi.org/10.1111/anae.70459"
+      },
+      {
+       "id": "topup-vs-spinal-caesarean-aic",
+       "title": "Top up the labour epidural or start again? An Albury Wodonga audit and a new meta-analysis",
+       "source": "Anaesthesia and Intensive Care",
+       "date": "2026-11-26",
+       "tags": [
+        "Obstetric",
+        "Regional"
+       ],
+       "design": "Retrospective audit, regional Australian hospital, 2014–24 · 5,494 caesareans; plus meta-analysis of 43 studies, n=11,904",
+       "finding": "In emergency caesareans with an epidural already in place, conversion to GA was 6.0% (95% CI 4.7–7.6%) when the epidural was topped up and 8.3% (4.9–12.9%) when it was removed for a new spinal. Separately, a meta-analysis in Anaesthesia (20 Nov) put the pooled rates with a converted labour epidural at 20.2% for intraoperative pain, 17.7% for supplemental analgesia and 1.3% for conversion to GA.",
+       "trust": "Low to moderate. The audit is single-centre and non-randomised, so the choice of technique was probably confounded by urgency, and category 1 cases couldn't be separated. The meta-analysis had very high heterogeneity and variable definitions.",
+       "soWhat": "Neither approach clearly wins on GA conversion. When you consent for an epidural top-up, mention that roughly one in five patients may need extra analgesia, and audit your own unit's rates against those figures.",
+       "verdict": "consider",
+       "url": "https://doi.org/10.1177/0310057X261507108"
+      },
+      {
+       "id": "earmuffs-delirium-hip",
+       "title": "Earmuffs in theatre halved delirium after hip surgery in a single-centre trial",
+       "source": "Journal of Clinical Anesthesia",
+       "date": "2026-11-24",
+       "tags": [
+        "Geriatrics",
+        "Delirium"
+       ],
+       "design": "Single-centre blinded RCT · China · patients aged 65+ · n=316",
+       "finding": "Noise-isolating earmuffs from induction to extubation under sevoflurane anaesthesia were compared with routine care. Delirium in the first postoperative week was 12.0% vs 22.8% (RR 0.53, 95% CI 0.32–0.88; number needed to treat 9). Pain and rescue analgesia were also reduced.",
+       "trust": "Low to moderate. It's one centre, and a large effect from a simple intervention needs replication before it's believed.",
+       "soWhat": "Cheap and harmless, so it's reasonable to try in older patients under GA if your unit has them. Don't count on an effect this big until a multicentre trial confirms it.",
+       "verdict": "consider",
+       "url": "https://doi.org/10.1016/j.jclinane.2026.112379"
+      },
+      {
+       "id": "csa-aki-early-recovery",
+       "title": "Cardiac surgery AKI: if kidney function hasn't recovered by day 7, long-term mortality is higher",
+       "source": "BJA",
+       "date": "2026-11-26",
+       "tags": [
+        "Cardiac",
+        "Renal"
+       ],
+       "design": "US EHR cohort, 2016–25 · 539,658 cardiac surgery patients, 111,232 with AKI",
+       "finding": "About a fifth of patients developed AKI within 7 days, and 80.9% of those recovered within that week. Failure to recover by day 7 was linked to higher all-cause mortality (adjusted HR 1.20, 95% CI 1.15–1.25) across all AKI stages. Progression to CKD by day 90 was also independently linked to higher mortality (aHR 1.12, 1.04–1.20).",
+       "trust": "Moderate. It's very large, but observational, with creatinine-based definitions and residual confounding, and it covers US practice only.",
+       "soWhat": "Kidney function at day 7 is a useful risk flag for discharge planning. Patients who haven't recovered need renal follow-up, not a discharge summary that calls the AKI resolved.",
+       "verdict": "know",
+       "url": "https://doi.org/10.1016/j.bja.2026.10.019"
+      },
+      {
+       "id": "mh-coding-epic-cosmos",
+       "title": "Malignant hyperthermia: three in four diagnosis codes aren't real cases",
+       "source": "Anesthesiology",
+       "date": "2026-11-24",
+       "tags": [
+        "Safety",
+        "MH"
+       ],
+       "design": "Retrospective coding study · Epic Cosmos, 201 US hospitals",
+       "finding": "Coded MH occurred in 7.3 per million discharges (95% CI 6.7–7.9), with no trend over time, and in-hospital mortality was 5.0%. Only 24.3% of MH codes were backed up by IV dantrolene use, and when cases were anchored to dantrolene the incidence was about 1.7 per million.",
+       "trust": "Moderate. It relies on codes, and requiring dantrolene may miss cases treated without it.",
+       "soWhat": "Treat 'history of MH' in coded records with suspicion and go to the source: a reaction record or IVCT result. Registries and audits built on codes will overstate MH.",
+       "verdict": "know",
+       "url": "https://doi.org/10.1097/aln.0000000000006430"
+      }
+     ]
+    },
+    {
+     "id": "safety",
+     "title": "Safety & supply",
+     "items": [
+      {
+       "id": "portex-ett-fda-alert",
+       "title": "FDA early alert: ICU Medical removing small uncuffed Portex tracheal tubes after a death",
+       "source": "US FDA",
+       "date": "2026-11-25",
+       "tags": [
+        "Safety",
+        "Airway",
+        "Paediatric"
+       ],
+       "finding": "ICU Medical is removing uncuffed Portex tracheal tubes in sizes 2.5–3.5 mm (codes 100/127/025, 100/127/030, 100/127/035, 100/134/030 and 100/134/035) because varying plasticiser content may make the tube softer than expected. That can cause kinking, higher resistance to ventilation and difficult intubation, and the risk is greatest in neonates and young infants. One death had been reported by 16 Nov. The FDA says to stop using affected tubes and destroy them, or quarantine them if they can't be destroyed straight away.",
+       "soWhat": "This is a US notice, and no TGA or Medsafe action could be found yet. Ask whoever stocks your neonatal and paediatric airway trolleys to check these codes and the lot list.",
+       "verdict": "act",
+       "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-icu-medical-removes-portex-endotracheal-tubes"
+      },
+      {
+       "id": "device-recall-updates",
+       "title": "Updates: Intersurgical breathing systems now a Class I recall, and Arrow guidewires named",
+       "source": "US FDA",
+       "date": "2026-11-25",
+       "tags": [
+        "Safety",
+        "Devices"
+       ],
+       "finding": "On 20 Nov the FDA classified Intersurgical's removal of some 22 mm Smoothbore breathing tubes and systems (covered in Issue 7) as a Class I recall. The affected products and advice haven't changed: stop using and quarantine the listed lots. A separate early alert on Heraeus vascular guidewires, whose hydrophilic coating can clump or flake off, was updated on 25 Nov to clarify the affected products, which include some Arrow Marked Guidewires (SP-4088-001, -003 and -005).",
+       "soWhat": "If your department has already checked the Intersurgical lots, nothing new is needed. Ask whoever handles vascular access stock to check the Arrow guidewire codes as well.",
+       "verdict": "act",
+       "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/breathing-systems-recall-intersurgical-inc-removes-22mm-smoothbore-breathing-tubes-and-systems"
+      },
+      {
+       "id": "shortages-flumazenil-midazolam-sugammadex",
+       "title": "Shortages: flumazenil, 50 mg midazolam, and three sugammadex brands on the way out",
+       "source": "TGA shortage database",
+       "date": "2026-11-27",
+       "dateNote": "New and changed TGA listings, 24–27 Nov",
+       "tags": [
+        "Supply"
+       ],
+       "finding": "Flumazenil-Baxter 0.5 mg/5 mL is unavailable from 25 Nov to 31 Jan because other suppliers can't supply, and Flumazenil Kabi will leave the market on 1 Apr 2027. Midazolam Accord 50 mg/10 mL is limited from 24 Nov to 30 Jan. For sugammadex 200 mg, ARX is limited until 12 Feb, Accord is unavailable until 31 Mar, and Juno (31 Dec), Lupin (31 Jan) and Kabi (31 Mar) are all being discontinued. B. Braun IV paracetamol 1 g/100 mL is unavailable until 7 Dec.",
+       "soWhat": "Make sure flumazenil is still in the sedation and recovery areas, and expect brand changes for sugammadex over summer. The TGA lists alternative brands for each.",
+       "verdict": "act",
+       "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/flumazenil"
+      },
+      {
+       "id": "terbutaline-bricanyl-deletion",
+       "title": "Bricanyl terbutaline injection leaves the market on 1 December",
+       "source": "TGA shortage database",
+       "date": "2026-11-26",
+       "dateNote": "NSW Health amber notice 26 Nov",
+       "tags": [
+        "Supply",
+        "Obstetric"
+       ],
+       "finding": "AstraZeneca is discontinuing Bricanyl terbutaline 0.5 mg/1 mL ampoules for commercial reasons. The market deletion date is 1 Dec 2026, and supply is being reduced until stock runs out. NSW Health issued an amber safety notice on 26 Nov about the maternity implications. A RANZCOG statement on 23 Nov says there's no single preferred replacement for acute tocolysis and lists sublingual or IV GTN (watch for hypotension) and IV salbutamol as options.",
+       "soWhat": "If your labour ward relies on terbutaline for acute tocolysis or uterine relaxation, agree the replacement with pharmacy and obstetrics now, and update the emergency drug lists and theatre guides.",
+       "verdict": "act",
+       "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/terbutaline%20sulfate"
+      }
+     ]
+    },
+    {
+     "id": "news",
+     "title": "Guidelines & news",
+     "items": [
+      {
+       "id": "anzca-pilots-closing",
+       "title": "ANZCA document pilots: feedback closes from next week",
+       "source": "ANZCA",
+       "date": "2026-11-17",
+       "dateNote": "Reminder; page last updated 17 Nov",
+       "tags": [
+        "Standards"
+       ],
+       "finding": "Feedback on the pilot of PS57 (duties of specialist anaesthetists) closes on 8 Dec. PG21 (central venous lines) closes on 21 Dec, PG03 (major regional analgesia) on 27 Dec and PG31 (machine checks) on 29 Dec. FPM's PS16(PM) closes on 25 Jan.",
+       "soWhat": "If you have views on PS57, send them before 8 Dec. The other pilots can wait until the post-Christmas lull.",
+       "verdict": "know",
+       "url": "https://www.anzca.edu.au/safety-and-advocacy/standards-of-practice/professional-documents/prof-docs-get-involved"
+      }
+     ]
+    }
+   ],
+   "quickHits": [
+    {
+     "text": "A single postoperative IV dose of the factor XI inhibitor KN060 was non-inferior to daily enoxaparin for venographic VTE after knee replacement (0–1.9% vs 7.3%), with no major bleeding (phase 2, n=241, China). Neuraxial timing rules for these drugs will need working out.",
+     "source": "JAMA Surgery",
+     "date": "2026-11-25",
+     "url": "https://doi.org/10.1001/jamasurg.2026.5668"
+    },
+    {
+     "text": "In 6.1 million US procedures, discharge opioid prescriptions of 50 MME or more lasting over 14 days were linked to earlier opioid use disorder, especially after bariatric surgery (time ratio 0.80). Risk peaked 1–2 months after discharge.",
+     "source": "BJS Open",
+     "date": "2026-11-24",
+     "url": "https://doi.org/10.1093/bjsopen/zrag178"
+    },
+    {
+     "text": "Catch-up: PEPPER (NEJM, 11 Nov, n=18,883 hip and knee replacements): aspirin wasn't non-inferior to rivaroxaban or warfarin for death or symptomatic VTE (1.26% vs 0.94% vs 1.23%), and neither anticoagulant was non-inferior to aspirin on a safety composite of bleeding, wound reoperation or MI (2.91% vs 3.48% vs 3.36%). Figures come from a secondary report of the abstract.",
+     "source": "NEJM",
+     "date": "2026-11-11",
+     "url": "https://doi.org/10.1056/NEJMoa2602435"
+    },
+    {
+     "text": "Catch-up: perioperative esketamine infusion reduced chronic pain 3 months after VATS lung resection (14.7% vs 21.2%; adjusted OR 0.62, n=873), though the pain threshold was any score of 1 or more on coughing.",
+     "source": "BJA",
+     "date": "2026-10-28",
+     "url": "https://doi.org/10.1016/j.bja.2026.08.039"
+    },
+    {
+     "text": "Catch-up: dropping FiO2 from 0.8 to 0.5 at emergence made no difference to lung ultrasound scores in recovery after laparoscopic gastrectomy (median 3 vs 3; RCT, n=102).",
+     "source": "Canadian Journal of Anesthesia",
+     "date": "2026-11-17",
+     "url": "https://doi.org/10.1007/s12630-026-03226-z"
+    },
+    {
+     "text": "From Perth Children's (23 Nov, just before this window): in 6,754 children, ozone exposure had only a borderline association with perioperative respiratory events, and pollution stayed low even during bushfires, which the authors credit to the Fremantle Doctor.",
+     "source": "Anaesthesia",
+     "date": "2026-11-23",
+     "url": "https://doi.org/10.1111/anae.70466"
+    },
+    {
+     "text": "NSW Health issued an amber notice on 24 Nov titled 'Etomidate in vaping liquid and associated harms'. Its contents couldn't be read for this issue.",
+     "source": "NSW Health",
+     "date": "2026-11-24",
+     "url": "https://www.health.nsw.gov.au/sabs"
+    },
+    {
+     "text": "Xylocaine 1% with adrenaline 5 mL ampoules are back (resolved 20 Nov). Palexia IR 50 mg is still due back by 2 Dec.",
+     "source": "TGA shortage database",
+     "date": "2026-11-27",
+     "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/lidocaine%20hydrochloride"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2026-12-01",
+     "label": "Bricanyl terbutaline 0.5 mg/1 mL injection deleted from the market"
+    },
+    {
+     "date": "2026-12-02",
+     "label": "Palexia IR 50 mg next shipment expected"
+    },
+    {
+     "date": "2026-12-07",
+     "label": "B. Braun IV paracetamol 1 g/100 mL expected back"
+    },
+    {
+     "date": "2026-12-08",
+     "label": "ANZCA PS57 pilot feedback closes"
+    },
+    {
+     "date": "2026-12-09",
+     "label": "ANZCA 2027.1 Primary special consideration applications close"
+    },
+    {
+     "date": "2026-12-11",
+     "label": "Remifentanil Viatris 1 mg shortage expected to start (to 20 Jan)"
+    },
+    {
+     "date": "2026-12-13",
+     "label": "Medsurge magnesium sulfate 50% shortage expected to end"
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Propofol-Lipuro 1% 50 mL shortage expected to start (to 27 Jan)"
+    },
+    {
+     "date": "2026-12-16",
+     "label": "Xylocaine 2% jelly expected back"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "ANZCA 2027.1 Final special consideration applications close"
+    },
+    {
+     "date": "2026-12-21",
+     "label": "ANZCA PG21 pilot feedback closes; PG03 on 27 Dec and PG31 on 29 Dec"
+    },
+    {
+     "date": "2026-12-22",
+     "label": "Xylocaine 2% 400 mg/20 mL ampoules expected back"
+    },
+    {
+     "date": "2026-12-31",
+     "label": "Sugammadex Juno 200 mg/2 mL deleted from the market"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "Sugammadex Juno 500 mg/5 mL shortage expected to start (to 5 Feb)"
+    },
+    {
+     "date": "2027-01-06",
+     "label": "ANZCA 2027.1 Primary exam applications close"
+    }
+   ],
+   "coverage": "A light week for US journals (Thanksgiving), and the anaesthesia journal listings we could read stopped at 27 Nov, so papers that went online on 28–30 Nov are probably missing. Coverage of RAPM, EJA, BJA Open and Anaesthesia Reports was weak. Most publisher sites, PubMed and Crossref couldn't be read. The FISSH figures come from the Critical Care Reviews trial summary. The earmuffs trial, malignant hyperthermia study and converted-epidural meta-analysis rely on CurrentAnesthesia's AI summaries of the abstracts: two separate readings agreed, but neither was checked against the journal page. PEPPER figures come from a secondary report of the abstract. CO-ROAM (oliceridine vs remifentanil in ICU) still couldn't be opened. Two NSW Health notice PDFs (terbutaline, etomidate vaping) couldn't be read. No TGA or Medsafe action matching the Portex or Intersurgical FDA notices was found. The Marcain 0.5% 10 mL ampoule listing still showed as unavailable after its 27 Nov expected date, so it isn't reported as resolved."
+  },
   {
    "id": "2026-11-23",
    "number": 7,
