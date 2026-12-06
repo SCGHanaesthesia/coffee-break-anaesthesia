@@ -1,11 +1,363 @@
 {
  "schema": 1,
- "updated": "2026-11-30T06:29:58+08:00",
+ "updated": "2026-12-07T06:18:57+08:00",
  "app": {
   "latestVersion": 1,
   "apkUrl": "https://github.com/SCGHanaesthesia/coffee-break-anaesthesia/raw/main/app/coffee-break.apk"
  },
  "issues": [
+  {
+   "id": "2026-12-07",
+   "number": 9,
+   "title": "ROCKet falls just short, deep block doesn't buy safety, and IV amiodarone goes short",
+   "published": "2026-12-07T06:18:57+08:00",
+   "window": {
+    "from": "2026-12-01",
+    "to": "2026-12-07"
+   },
+   "readMinutes": 10,
+   "tldr": [
+    "ROCKet (Lancet, ANZCA CTN, n=4,884): 72 hours of perioperative ketamine didn't significantly reduce chronic post-surgical pain or death at 3 months (22.6% vs 24.6%, RR 0.91, 95.1% CI 0.83–1.01) and doubled psychomimetic effects (28% vs 13%).",
+    "Deep neuromuscular block in complex laparoscopic and robotic surgery gave surgeons better conditions (suboptimal 6.6% vs 43.5%) but didn't reduce serious intraoperative adverse events (14.9% vs 18.3%, n=723).",
+    "Supply: Cordarone X IV amiodarone 150 mg/3 mL is limited until 4 Jan (TGA rates the impact critical), both remifentanil 1 mg brands are now constrained, and B. Braun IV paracetamol and Palexia IR 50 mg have slipped to 14 Dec."
+   ],
+   "sections": [
+    {
+     "id": "research",
+     "title": "Research",
+     "items": [
+      {
+       "id": "rocket-ketamine-cpsp",
+       "title": "ROCKet: perioperative ketamine didn't prevent chronic post-surgical pain",
+       "source": "The Lancet",
+       "date": "2026-12-03",
+       "tags": [
+        "Pain",
+        "Pharmacology"
+       ],
+       "design": "Double-blind placebo-controlled RCT · 36 hospitals in Australia, NZ and Hong Kong (ANZCA CTN) · n=4,884 randomised",
+       "finding": "Adults having a range of operations got ketamine 0.5 mg/kg before incision, then 0.125 mg/kg/h during surgery and for 72 hours afterwards (or until discharge), or saline. Chronic post-surgical pain or death at 3 months occurred in 22.6% vs 24.6% (RR 0.91, 95.1% CI 0.83–1.01, p=0.074), and moderate or severe chronic pain in 14.9% vs 16.4%. Psychomimetic effects were twice as common with ketamine (28.0% vs 13.0%), and 17.0% vs 7.6% had the infusion stopped early.",
+       "trust": "High. A large, blinded, multicentre trial from our own network, though the mixed surgical population and frequent early stopping may have diluted any effect in higher-risk operations.",
+       "soWhat": "A routine 72-hour low-dose infusion given to all-comers for chronic pain prevention isn't supported, and it costs a lot of psychomimetic effects. Ketamine still has a role in acute pain for selected patients, such as opioid-tolerant patients, but don't promise it will prevent persistent pain.",
+       "verdict": "change",
+       "url": "https://doi.org/10.1016/S0140-6736(26)01764-2"
+      },
+      {
+       "id": "deep-nmb-complex-laparoscopy",
+       "title": "Deep neuromuscular block: better surgical conditions, no fewer serious intraoperative events",
+       "source": "Anaesthesia",
+       "date": "2026-12-03",
+       "tags": [
+        "Pharmacology",
+        "Periop medicine"
+       ],
+       "design": "International multicentre double-blind RCT (EURO-RELAX) · complex laparoscopic and robotic abdominal surgery · n=723",
+       "finding": "Significant intraoperative adverse events occurred in 14.9% with deep block vs 18.3% with standard block (absolute difference −3.4%, 95% CI −8.7 to 2.1, p=0.26). Deep block made suboptimal surgical conditions far less common (6.6% vs 43.5%) and removed movement-related interruptions (0% vs 4.2%). Postoperative outcomes were similar.",
+       "trust": "Moderate to high for the safety question. It was large, international and blinded for patients, surgeons and the anaesthesia team (an unblinded researcher managed block depth), but it couldn't rule out a modest benefit.",
+       "soWhat": "Deep block is reasonable when the surgeon needs the space, but don't justify it as a patient-safety measure. If you run it deep, plan quantitative monitoring and reversal accordingly.",
+       "verdict": "reassure",
+       "url": "https://doi.org/10.1111/anae.70464"
+      },
+      {
+       "id": "webairs-regional-and-spinal-after-epidural",
+       "title": "webAIRS: what goes wrong with adult blocks, and with a spinal after a labour epidural",
+       "source": "Anaesthesia and Intensive Care",
+       "date": "2026-12-02",
+       "tags": [
+        "Regional",
+        "Obstetric",
+        "Safety"
+       ],
+       "design": "Two analyses of ANZ webAIRS incident reports",
+       "finding": "Of 13,161 webAIRS reports from 2009–2025, 199 concerned complications of adult regional anaesthesia, including 37 cases of local anaesthetic systemic toxicity and 43 wrong-sided blocks. A second analysis of 31 incidents where a spinal was given after a labour epidural for emergency caesarean found high block in 17 (55%) and a failed spinal in 5 (16%).",
+       "trust": "Low for incidence, since voluntary reporting can't give rates. Useful for showing which failures recur in our own system.",
+       "soWhat": "Wrong-side blocks are still being reported despite stop-before-you-block. In the epidural-to-spinal reports, high block happened even with 10 mg or less of hyperbaric bupivacaine, so plan for it whatever dose or technique you choose for an emergency caesarean.",
+       "verdict": "consider",
+       "url": "https://doi.org/10.1177/0310057X261508100"
+      },
+      {
+       "id": "sglt2i-preop-cardiorenal",
+       "title": "Patients on SGLT2 inhibitors had less postoperative AKI in a large records study",
+       "source": "BJA",
+       "date": "2026-12-02",
+       "tags": [
+        "Periop medicine",
+        "Pharmacology"
+       ],
+       "design": "Propensity-matched cohort (TriNetX electronic health records)",
+       "finding": "In the cohort without heart failure, preoperative SGLT2 inhibitor use wasn't significantly associated with the primary outcome, major adverse cardiac events (OR 0.69, 95% CI 0.47–1.03), but was associated with a lower risk of postoperative AKI (RR 0.48, 95% CI 0.37–0.62).",
+       "trust": "Low to moderate. Coding-based outcomes and confounding by indication are likely in TriNetX data, and the study doesn't address how long the drug was withheld or ketoacidosis risk.",
+       "soWhat": "Reassuring that patients on these drugs aren't at higher renal risk, but it doesn't change current advice to withhold them before surgery because of euglycaemic ketoacidosis.",
+       "verdict": "know",
+       "url": "https://www.lifescience.net/publications/2334381/association-of-preoperative-sodium-glucose-cotra-3/"
+      },
+      {
+       "id": "deprivation-surgical-mortality",
+       "title": "The most deprived patients have a third higher odds of dying soon after surgery",
+       "source": "BJA",
+       "date": "2026-12-03",
+       "tags": [
+        "Periop medicine"
+       ],
+       "design": "Systematic review · 68 studies · about 14.7 million patients in high-income countries",
+       "finding": "Patients in the most socioeconomically deprived group had higher short-term postoperative mortality than the least deprived (OR 1.33, 95% CI 1.25–1.43). They also had longer hospital stays and more readmissions.",
+       "trust": "Moderate. The studies were observational and used different deprivation measures, so residual confounding by comorbidity is likely.",
+       "soWhat": "Deprivation is a real perioperative risk marker. It's worth weighting in preadmission triage and prehabilitation referral, and in outcome audits, which need to adjust for it.",
+       "verdict": "know",
+       "url": "https://www.lifescience.net/publications/2336429/association-between-socioeconomic-deprivation-an-2/"
+      },
+      {
+       "id": "interscalene-catheter-vs-single-shot",
+       "title": "Interscalene catheters add little once multimodal analgesia is in place",
+       "source": "Anaesthesia",
+       "date": "2026-12-01",
+       "tags": [
+        "Regional",
+        "Pain"
+       ],
+       "design": "Systematic review and meta-analysis with trial sequential analysis · 16 RCTs · n=1,191",
+       "finding": "Compared with a single-shot interscalene block, a perineural catheter lowered rest pain at 24 hours (mean difference −0.8 on a 0–10 scale, 95% CI −1.4 to −0.1). Where multimodal analgesia was used, the difference was no longer significant (−0.4, 95% CI −1.6 to 0.9), and there was no difference at 48 or 72 hours.",
+       "trust": "Low. The authors rate the evidence as very low quality, with high heterogeneity.",
+       "soWhat": "For most shoulder surgery, a good single shot plus regular multimodal analgesia is enough. Keep catheters for patients who can't have the usual multimodal drugs or who face unusually severe pain.",
+       "verdict": "reassure",
+       "url": "https://doi.org/10.1111/anae.70458"
+      },
+      {
+       "id": "cannabis-trauma-surgery",
+       "title": "Cannabis-positive trauma patients needed more opioid but had no more complications",
+       "source": "Anesthesia & Analgesia",
+       "date": "2026-12-01",
+       "tags": [
+        "Pain",
+        "Periop medicine"
+       ],
+       "design": "Retrospective cohort · trauma surgery · n=4,435 (30% cannabinoid-positive)",
+       "finding": "Complications didn't differ (adjusted OR 1.07, 95% CI 0.88–1.31), nor did length of stay. Cannabinoid-positive patients used more opioid (median 48 vs 31 MME; geometric mean ratio 1.4) and reported higher pain scores (adjusted difference 0.48 points).",
+       "trust": "Low to moderate. A positive screen doesn't measure how much or how often someone uses, and confounding is likely.",
+       "soWhat": "Expect higher analgesic requirements in regular cannabis users and plan multimodal analgesia early, but cannabis use alone doesn't signal a higher complication risk.",
+       "verdict": "know",
+       "url": "https://doi.org/10.1213/ane.0000000000008456"
+      },
+      {
+       "id": "cgm-pancreatoduodenectomy",
+       "title": "Continuous glucose monitoring during Whipple surgery: accurate but no better control",
+       "source": "BJA",
+       "date": "2026-11-30",
+       "tags": [
+        "Periop medicine",
+        "Monitoring"
+       ],
+       "design": "RCT · pancreatoduodenectomy · 123 per arm",
+       "finding": "Adding real-time CGM to blood-gas-guided glucose management didn't improve intraoperative time in range (96.7% vs 94.9%, mean difference 1.8%, 95% CI −0.7 to 4.4, p=0.158). CGM readings agreed well with blood gas values (mean absolute relative difference 15.0%, 99.9% of pairs in Clarke zones A and B).",
+       "trust": "Moderate. Control was already very good in both arms, leaving little room to improve, and time in range is a surrogate outcome.",
+       "soWhat": "If your blood gas glucose checks are regular, CGM doesn't add control. Its accuracy here supports using it where frequent sampling is impractical.",
+       "verdict": "know",
+       "url": "https://doi.org/10.1016/j.bja.2026.10.018",
+       "dateNote": "Online 30 Nov–1 Dec depending on the index, just at the start of this window"
+      }
+     ]
+    },
+    {
+     "id": "safety",
+     "title": "Safety & supply",
+     "items": [
+      {
+       "id": "amiodarone-iv-shortage",
+       "title": "Cordarone X IV amiodarone: limited until 4 January",
+       "source": "TGA shortage database",
+       "date": "2026-12-02",
+       "dateNote": "Limited from 2 Dec 2026 to 4 Jan 2027",
+       "tags": [
+        "Supply",
+        "Cardiac"
+       ],
+       "finding": "Sanofi's Cordarone X Intravenous amiodarone 150 mg/3 mL ampoules are in limited supply from 2 Dec to 4 Jan because of an unexpected rise in demand. The TGA lists it among critical shortages, and says an alternative brand is available and the sponsor is trying to bring the next shipment forward.",
+       "soWhat": "Check which amiodarone brand is in your arrest trolleys, cardiac theatres and ICU, and make sure pharmacy has the alternative in place before stocks run down.",
+       "verdict": "act",
+       "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/amiodarone%20hydrochloride"
+      },
+      {
+       "id": "remifentanil-1mg-shortage",
+       "title": "Remifentanil 1 mg: both brands now constrained",
+       "source": "TGA shortage database",
+       "date": "2026-12-01",
+       "dateNote": "Viatris limited 1 Dec–20 Jan; AFT unavailable until 16 Jan",
+       "tags": [
+        "Supply"
+       ],
+       "finding": "Remifentanil Viatris 1 mg vials are now in limited supply from 1 Dec, earlier than the 11 Dec start expected last week, and are expected back on 20 Jan. Remifentanil-AFT 1 mg remains unavailable until 16 Jan. The TGA notes other strengths are available.",
+       "soWhat": "Lists that rely on 1 mg vials, such as TCI, neurosurgery and labour PCA, may be switched to 2 mg vials. Check that dilution protocols and syringe and pump labelling still give the concentration you expect.",
+       "verdict": "act",
+       "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/remifentanil%20hydrochloride"
+      },
+      {
+       "id": "shortage-updates-dec",
+       "title": "Shortage updates: IV paracetamol and Palexia slip, Marcain ampoules back, Noradrenaline Juno gone",
+       "source": "TGA shortage database",
+       "date": "2026-12-04",
+       "tags": [
+        "Supply"
+       ],
+       "finding": "B. Braun IV paracetamol 1 g/100 mL is still unavailable, now expected back on 14 Dec instead of 7 Dec. Palexia IR 50 mg tablets are in limited supply until 14 Dec. The Marcain 0.5% 10 mL ampoule shortage resolved on 30 Nov. Noradrenaline Juno 2 mg/2 mL ampoules were due to leave the market on 30 Nov; other brands are available.",
+       "soWhat": "Expect alternative brands of IV paracetamol and noradrenaline for a while yet, and check that ward discharge prescribing of tapentadol has a back-up plan.",
+       "verdict": "act",
+       "url": "https://apps.tga.gov.au/Prod/msi/Search/Details/paracetamol"
+      },
+      {
+       "id": "fda-butterflybvm-arrow-class-i",
+       "title": "FDA upgrades the ButterflyBVM and Arrow guidewire recalls to Class I",
+       "source": "FDA",
+       "date": "2026-12-03",
+       "dateNote": "Arrow classified 30 Nov; ButterflyBVM 3 Dec",
+       "tags": [
+        "Safety",
+        "Airway",
+        "Vascular access"
+       ],
+       "finding": "Both recalls first appeared as early alerts and are now Class I, the most serious category. ButterflyBVM bag-valve-mask resuscitators can develop holes in the bellows and under-ventilate the patient: lots 000109–000117 are being removed and some earlier lots need a pre-use test, and the FDA says not to use any unit that fails. The Arrow recall covers PICCs, JACCs and hydrophilic-coated guidewires whose coating can detach and embolise. No serious injuries or deaths had been reported for either.",
+       "soWhat": "Mainly a US action; no matching TGA action was found. If your department or retrieval service stocks ButterflyBVM or these Arrow products, ask biomedical engineering to check lot numbers.",
+       "verdict": "know",
+       "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/bag-valve-mask-resuscitator-recall-compact-medical-removes-and-updates-use-instructions-butterflybvm"
+      }
+     ]
+    },
+    {
+     "id": "news",
+     "title": "Guidelines & news",
+     "items": [
+      {
+       "id": "london-declaration-periop",
+       "title": "The London Declaration makes the case for perioperative medicine",
+       "source": "BJA",
+       "date": "2026-12-04",
+       "tags": [
+        "Periop medicine",
+        "Policy"
+       ],
+       "finding": "A consensus statement from seven organisations, conceived at the 2025 EBPOM World Congress in London, calls for international collaboration on perioperative care, supporting and empowering patients, investment in a skilled multiprofessional workforce, and stronger partnerships. Its 14 authors include Mike Grocott and David Story. It contains no new data.",
+       "soWhat": "Useful to cite when making the case locally for preadmission clinics, prehabilitation or perioperative medicine services.",
+       "verdict": "know",
+       "url": "https://www.lifescience.net/publications/2338296/the-london-declaration-high-quality-perioperative-/"
+      },
+      {
+       "id": "asa-bupa-25020-review",
+       "title": "ASA guidance on Bupa's compliance review of MBS item 25020",
+       "source": "Australian Society of Anaesthetists",
+       "date": "2026-12-03",
+       "dateNote": "First notice 26 Nov; further guidance 3 Dec",
+       "tags": [
+        "Private practice"
+       ],
+       "finding": "The ASA has posted two members-only notices on a Bupa compliance review of MBS item 25020, the second giving further guidance to members on 3 Dec. Their content couldn't be read for this issue.",
+       "soWhat": "If you bill Bupa patients in private practice, log in to the ASA site and read the guidance before replying to any Bupa request.",
+       "verdict": "act",
+       "url": "https://asa.org.au/news-and-media/bupa-compliance-review-of-mbs-item-25020-2"
+      }
+     ]
+    }
+   ],
+   "quickHits": [
+    {
+     "text": "Across 47 RCTs (n=4,944), interventions to reduce coughing at extubation after thyroidectomy worked as a group (RR 0.63), but no single strategy stood out.",
+     "source": "Journal of Clinical Anesthesia",
+     "date": "2026-12-05",
+     "url": "https://www.lifescience.net/publications/2339602/interventions-to-reduce-extubation-cough-after-thy/"
+    },
+    {
+     "text": "Patients' own reports of postoperative complications agreed poorly with researcher assessment (kappa 0.21, n=705), a caution for trials that rely on patient-reported complications.",
+     "source": "BJA",
+     "date": "2026-12-04",
+     "url": "https://www.lifescience.net/publications/2338430/validation-of-patient-reported-postoperative-compl/"
+    },
+    {
+     "text": "A systematic review of 157 studies on nonphysician anaesthesia provider models in high-income countries found no evidence that any one model is better than another.",
+     "source": "BJA",
+     "date": "2026-12-01",
+     "url": "https://www.lifescience.net/publications/2332709/scope-of-practice-education-and-arguments-shaping-/"
+    },
+    {
+     "text": "In veterans on long-term opioids, switching to buprenorphine (−0.54 points) or tapering (−0.24) was linked to slightly lower pain at 12–18 months than continuing (target-trial emulation, n=3,746).",
+     "source": "JAMA Network Open",
+     "date": "2026-12-04",
+     "url": "https://doi.org/10.1001/jamanetworkopen.2026.47291"
+    },
+    {
+     "text": "A CLOVERS secondary analysis (n=1,540) found no subgroup of patients with sepsis-induced hypotension who did better with restrictive or liberal fluids.",
+     "source": "Critical Care",
+     "date": "2026-12-06",
+     "url": "https://doi.org/10.1186/s13054-026-06498-5"
+    },
+    {
+     "text": "JAMA Surgery reviews procedural sedation, covering remimazolam, dexmedetomidine, routine capnography and aspiration risk with GLP-1 receptor agonists. A handy teaching summary for sedation credentialing.",
+     "source": "JAMA Surgery",
+     "date": "2026-12-02",
+     "url": "https://doi.org/10.1001/jamasurg.2026.5768"
+    }
+   ],
+   "dates": [
+    {
+     "date": "2026-12-08",
+     "label": "ANZCA PS57 pilot feedback closes"
+    },
+    {
+     "date": "2026-12-09",
+     "label": "ANZCA 2027.1 Primary special consideration applications close"
+    },
+    {
+     "date": "2026-12-13",
+     "label": "Medsurge magnesium sulfate 50% shortage expected to end"
+    },
+    {
+     "date": "2026-12-14",
+     "label": "B. Braun IV paracetamol 1 g/100 mL and Palexia IR 50 mg expected back"
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Propofol-Lipuro 1% 50 mL shortage expected to start (to 27 Jan)"
+    },
+    {
+     "date": "2026-12-16",
+     "label": "Xylocaine 2% jelly expected back"
+    },
+    {
+     "date": "2026-12-17",
+     "label": "ANZCA 2027.1 Final special consideration applications close"
+    },
+    {
+     "date": "2026-12-21",
+     "label": "ANZCA PG21 pilot feedback closes; PG03 on 27 Dec and PG31 on 29 Dec"
+    },
+    {
+     "date": "2026-12-22",
+     "label": "Xylocaine 2% 400 mg/20 mL ampoules expected back"
+    },
+    {
+     "date": "2026-12-31",
+     "label": "Sugammadex Juno 200 mg/2 mL deleted from the market"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "Sugammadex Juno 500 mg/5 mL shortage expected to start (to 5 Feb)"
+    },
+    {
+     "date": "2027-01-04",
+     "label": "Cordarone X IV amiodarone expected back"
+    },
+    {
+     "date": "2027-01-06",
+     "label": "ANZCA 2027.1 Primary exam applications close"
+    },
+    {
+     "date": "2027-01-14",
+     "label": "ANZCA 2027.1 Final exam applications close"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "Propofol-Lipuro 1% 100 mL expected back; Metaraminol ARX 10 mg shortage expected to start (to 19 Feb)"
+    }
+   ],
+   "coverage": "Most publisher sites, PubMed and Crossref couldn't be read, so numbers come from abstract excerpts on indexing mirrors (lifescience.net, globalresearchspace.com) and, for ROCKet, a detailed news summary of the Lancet paper rather than the Lancet page itself. Items without a DOI link to the mirror page we read. In the deep-block trial, the confidence interval and the surgical-conditions figures were read by one checker but couldn't be re-confirmed by the second. The PROSPECT oesophagectomy recommendations (EJA) were left out because their online date was unclear. Anesthesiology showed nothing new in the window, but coverage there, NEJM and the Lancet's online-first list was incomplete. The ASA's Bupa item 25020 notices are members-only, the Noradrenaline Juno deletion comes from a TGA page copy dated 28 Nov, and no TGA action matching the FDA ButterflyBVM, Arrow or Portex notices was found. NSW Health safety notices couldn't be checked."
+  },
   {
    "id": "2026-11-30",
    "number": 8,
