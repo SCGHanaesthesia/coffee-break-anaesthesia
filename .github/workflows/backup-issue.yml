@@ -1,0 +1,48 @@
+# Backup issue for Coffee Break.
+#
+# Monday 04:00 UTC = 12:00 Perth, about six hours after the Monday writing run (05:45) should have
+# published. If an issue went out in the last 5 days, it does nothing. Otherwise it publishes a plain
+# issue from literature/latest.json with no AI step: the top papers by rule-based score, short
+# abstract excerpts and the official safety notices, clearly labelled as a backup. Free to run.
+
+name: Backup issue
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-issue
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the backup issue if this week's issue is missing
+        run: python3 tools/build_backup_issue.py --github-annotations
+
+      - name: Commit to main
+        run: |
+          git add issues/ feed.json
+          if git diff --cached --quiet; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          git config user.name "coffee-break-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          n=$(python3 -c "import json;f=json.load(open('feed.json'));i=f['issues'][0];print(i['number'],i['title'],sep=': ')")
+          git commit -m "Issue $n (automatic backup)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "Push failed after 3 tries" >&2
+          exit 1

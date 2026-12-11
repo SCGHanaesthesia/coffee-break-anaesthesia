@@ -1,0 +1,107 @@
+# Weekly literature fetch for Coffee Break.
+#
+# Runs on GitHub's servers, so nothing needs approving: it reads only the open APIs and RSS feeds in
+# literature/sources.json, writes literature/<date>.json and literature/latest.json, and commits them
+# to main. The Monday writing run then reads latest.json from the repo instead of browsing the web.
+#
+# Schedule: Sunday 18:30 UTC = Monday 02:30 Perth, about three hours before the writing run (05:45).
+# GitHub can start scheduled jobs late at busy times; three hours leaves room for that.
+#
+# On a pull request that touches the fetcher, it fetches from the live sources and builds a preview of
+# the backup issue, posting both as notices on the run, but commits nothing.
+
+name: Weekly literature fetch
+
+on:
+  schedule:
+    - cron: "30 18 * * 0"
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "Window start (YYYY-MM-DD, Perth). Blank = day after the last issue's window."
+        required: false
+      to:
+        description: "Window end (YYYY-MM-DD, Perth). Blank = today."
+        required: false
+  pull_request:
+    paths:
+      - "tools/fetch_literature.py"
+      - "tools/test_fetch_literature.py"
+      - "tools/build_backup_issue.py"
+      - "tools/test_backup_issue.py"
+      - "literature/sources.json"
+      - ".github/workflows/literature.yml"
+      - ".github/workflows/backup-issue.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: literature-fetch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LIT_PROGRESS_FILE: /tmp/literature-progress.txt
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+      CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Offline tests
+        env:
+          LIT_PROGRESS_FILE: ""
+        run: |
+          python3 tools/test_fetch_literature.py
+          python3 tools/test_backup_issue.py
+
+      - name: Live fetch, nothing committed (pull requests)
+        if: github.event_name == 'pull_request'
+        run: python3 tools/fetch_literature.py --github-annotations
+
+      - name: Preview the backup issue, nothing committed (pull requests)
+        if: github.event_name == 'pull_request'
+        run: python3 tools/build_backup_issue.py --dry-run --force --github-annotations
+
+      - name: Fetch this week's candidates
+        if: github.event_name != 'pull_request'
+        env:
+          WINDOW_FROM: ${{ inputs.from }}
+          WINDOW_TO: ${{ inputs.to }}
+        run: |
+          args=()
+          [ -n "$WINDOW_FROM" ] && args+=(--from "$WINDOW_FROM")
+          [ -n "$WINDOW_TO" ] && args+=(--to "$WINDOW_TO")
+          python3 tools/fetch_literature.py --github-annotations "${args[@]}"
+
+      - name: Show progress log
+        if: always()
+        run: |
+          f="$LIT_PROGRESS_FILE"
+          if [ -s "$f" ]; then
+            msg=$(tail -n 60 "$f" | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
+            echo "::notice title=Progress log::$msg"
+          else
+            echo "::notice title=Progress log::No progress was logged."
+          fi
+
+      - name: Commit to main
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "coffee-break-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add literature/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Literature candidates for $(TZ=Australia/Perth date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "Push failed after 3 tries" >&2
+          exit 1
