@@ -49,6 +49,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Offline tests
+        env:
+          LIT_PROGRESS_FILE: ""
         run: python3 tools/test_fetch_literature.py
 
       - name: Dry run against live sources (pull requests)

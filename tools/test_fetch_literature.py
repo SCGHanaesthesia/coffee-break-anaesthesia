@@ -95,6 +95,11 @@ def fake_http_get(url, accept="application/json", tries=4, timeout=40):
         return json.dumps({"esearchresult": {"idlist": ids}}).encode()
     if "efetch" in u.path:
         return PUBMED_XML.encode()
+    if "openalex" in u.netloc:
+        dois = q["filter"][0][4:].split("|")
+        res = [{"doi": "https://doi.org/" + d, "abstract_inverted_index": {"Rebuilt": [0], "abstract.": [1]}}
+               for d in dois if d == "10.1056/nejmoa2600002"]
+        return json.dumps({"results": res}).encode()
     if "europepmc" in u.netloc or "ebi.ac.uk" in u.netloc:
         return json.dumps({"resultList": {"result": []}}).encode()
     if u.netloc.endswith("tga.gov.au") or u.netloc.endswith("fda.gov"):
@@ -128,7 +133,18 @@ def main():
     check("sample size parsed", by.get("10.1213/ane.0000000000009999", {}).get("n") == 12000)
     check("topics tagged", "Geriatric & cognition" in by.get("10.1213/ane.0000000000009999", {}).get("topics", []))
     check("RCT airway topic", by.get("10.1016/j.bja.2026.12.001", {}).get("topics", [""])[0] == "Airway")
+    check("OpenAlex abstract rebuilt for a paper with none", by.get("10.1056/nejmoa2600002", {}).get("abstract") == "Rebuilt abstract.")
     check("drop counts recorded", dropped["nonResearch"] >= 2 and dropped["offTopic"] >= 1)
+
+    # General-journal titles seen in the first live run: off-topic ones must not pass the title filter.
+    off = ["Umbilical Cord Milking vs Early Cord Clamping in Nonvigorous Late Preterm and Term Infants",
+           "Prospective Validation of the Brain Injury Guidelines for Kids (kBIG) in a Regional Trauma Network",
+           "Quality of Life With Ribociclib Among Patients With Advanced Breast Cancer"]
+    on = ["Restrictive or Liberal Transfusion Strategy in Cardiac Surgery",
+          "Postoperative Delirium After Noncardiac Surgery in Older Adults",
+          "Balanced Crystalloids in Critically Ill Adults"]
+    check("title filter rejects off-topic general-journal papers", not any(fl.RELEVANT_RE.search(x) for x in off))
+    check("title filter keeps on-topic general-journal papers", all(fl.RELEVANT_RE.search(x) for x in on))
 
     st = {}
     alerts = fl.fetch_alerts(sources, D(2026, 12, 8), D(2026, 12, 14), st)

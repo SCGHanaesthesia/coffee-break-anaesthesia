@@ -144,14 +144,19 @@ TOPIC_RULES = [
 ]
 TOPIC_RE = [(t, re.compile(p, re.I)) for t, p in TOPIC_RULES]
 
-# Used to keep general-journal papers only when they matter to anaesthetists.
+# Used to keep general-journal papers only when they matter to anaesthetists. Matched against the
+# title and MeSH terms only (abstracts mention surgery or pain in passing far too often).
 RELEVANT_RE = re.compile(
-    r"an(a)?esthe|perioperative|preoperative|intraoperative|postoperative|surgery|surgical|"
-    r"analgesi|opioid|\bpain\b|sedation|delirium|intubat|airway|critical(ly)? ill|intensive care|"
-    r"\bICU\b|sepsis|mechanical ventilation|resuscitat|cardiac arrest|nerve block|epidural|"
-    r"neuromuscular|ketamine|propofol|transfusion|caesarean|cesarean|labou?r analgesia",
+    r"an(a)?esthe|perioperative|peri-operative|preoperative|pre-operative|intraoperative|intra-operative|"
+    r"postoperative|post-operative|postsurgical|after (cardiac |major |noncardiac |non-cardiac )?surgery|"
+    r"surgical patients|analgesi|opioid|sedation|sedative|delirium|intubat|airway|tracheostom|"
+    r"critical(ly)? ill|critical care|intensive care|\bICU\b|sepsis|septic shock|mechanical(ly)? ventilat|"
+    r"cardiac arrest|nerve block|epidural|spinal block|neuraxial|neuromuscular block|ketamine|propofol|"
+    r"dexmedetomidine|transfusion|caesarean|cesarean|labou?r analgesia|resuscitation fluid|vasopressor|"
+    r"ARDS|respiratory failure|ECMO|enhanced recovery|prehabilitation",
     re.I,
 )
+SURGICAL_ONLY_RE = re.compile(r"^(surgery|surgical procedures, operative|general surgery)$", re.I)
 
 # For alert feeds: anaesthesia-relevant drugs and devices.
 ALERT_RELEVANT_RE = re.compile(
@@ -473,6 +478,27 @@ def europepmc_abstract(doi):
     return None, []
 
 
+# --------------------------------------------------------------------------- OpenAlex
+
+
+def openalex_abstracts(dois):
+    """Abstracts for up to 50 DOIs per request, rebuilt from OpenAlex's inverted index."""
+    out = {}
+    for i in range(0, len(dois), 50):
+        chunk = dois[i:i + 50]
+        q = urllib.parse.urlencode({"filter": "doi:" + "|".join(chunk), "per-page": "50",
+                                    "select": "doi,abstract_inverted_index"})
+        data = get_json("https://api.openalex.org/works?" + q)
+        for w in data.get("results", []):
+            inv = w.get("abstract_inverted_index") or {}
+            if not inv:
+                continue
+            pos = sorted((p, word) for word, ps in inv.items() for p in ps)
+            out[norm_doi(w.get("doi"))] = clean(" ".join(word for _, word in pos))
+        time.sleep(0.2)
+    return out
+
+
 # --------------------------------------------------------------------------- RSS
 
 
@@ -618,7 +644,8 @@ def build(window_from, window_to, sources, log):
         if NON_RESEARCH_TITLE.search(p["title"]) or not p["title"]:
             dropped["nonResearch"] += 1
             continue
-        if p["filter"] == "topic" and not RELEVANT_RE.search(f"{p['title']} {p['abstract']} {' '.join(p['mesh'])}"):
+        mesh_text = " ".join(m for m in p["mesh"] if not SURGICAL_ONLY_RE.match(m))
+        if p["filter"] == "topic" and not RELEVANT_RE.search(f"{p['title']} {mesh_text}"):
             dropped["offTopic"] += 1
             continue
         if (p["doi"] and norm_doi(p["doi"]) in featured_dois) or norm_title(p["title"]) in featured_titles:
@@ -630,21 +657,39 @@ def build(window_from, window_to, sources, log):
         kept.append(p)
 
     # 5. Europe PMC abstracts for anything still missing one (capped)
-    st = status.setdefault("Europe PMC", {"ok": True, "count": 0})
+    st = status.setdefault("OpenAlex", {})
+    need = [x["doi"] for x in kept if not x["abstract"] and x["doi"]]
+    try:
+        found = openalex_abstracts(need) if need and not over_budget() else {}
+        for p in kept:
+            if not p["abstract"] and p["doi"] and found.get(norm_doi(p["doi"])):
+                p["abstract"], p["abstractSource"] = found[norm_doi(p["doi"])], "OpenAlex"
+        st.update(ok=True, asked=len(need), count=len(found))
+    except Exception as e:  # noqa: BLE001
+        st.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
+    progress(f"OpenAlex: {st.get('count', 0)} abstracts for {len(need)} papers without one")
+
+    st = status.setdefault("Europe PMC", {"ok": True, "count": 0, "errors": 0})
+    misses = 0
     for p in [x for x in kept if not x["abstract"] and x["doi"]][:150]:
         if over_budget():
             st["note"] = "stopped early: time budget"
             break
+        if misses >= 5:
+            st.update(ok=False, note="stopped after 5 errors in a row")
+            break
         try:
             ab, pts = europepmc_abstract(p["doi"])
+            misses = 0
             if ab:
                 p["abstract"], p["abstractSource"] = ab, "Europe PMC"
                 p["pubTypes"] = p["pubTypes"] or pts
                 st["count"] += 1
         except Exception as e:  # noqa: BLE001
-            st.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
-            break
-        time.sleep(0.15)
+            misses += 1
+            st["errors"] += 1
+            st["lastError"] = f"{type(e).__name__}: {e}"[:200]
+        time.sleep(0.25)
 
     # 6. Score and tag
     for p in kept:
@@ -677,11 +722,27 @@ def build(window_from, window_to, sources, log):
 def fetch_alerts(sources, window_from, window_to, status):
     since = window_from - dt.timedelta(days=3)
     out = []
+    dead_hosts = set()  # a host that timed out once is skipped for the rest of the run
     for f in sources["feeds"]:
         st = status.setdefault(f"Feed · {f['name']}", {})
         t0 = time.monotonic()
         try:
-            items = parse_feed(http_get(f["url"], accept="application/rss+xml, application/xml, text/xml, */*"))
+            items, errs = None, []
+            for url in [f["url"]] + f.get("fallbackUrls", []):
+                host = urllib.parse.urlparse(url).netloc
+                if host in dead_hosts:
+                    errs.append(f"{host}: skipped after an earlier timeout")
+                    continue
+                try:
+                    items = parse_feed(http_get(url, accept="application/rss+xml, application/xml, text/xml, */*", tries=2, timeout=30))
+                    st["url"] = url
+                    break
+                except Exception as e:  # noqa: BLE001
+                    if isinstance(e, (TimeoutError, urllib.error.URLError)) and not isinstance(e, urllib.error.HTTPError):
+                        dead_hosts.add(host)
+                    errs.append(f"{url}: {type(e).__name__}: {e}"[:160])
+            if items is None:
+                raise RuntimeError(" | ".join(errs))
             n = 0
             for it in items:
                 if not it["date"] or not (since <= it["date"] <= window_to):

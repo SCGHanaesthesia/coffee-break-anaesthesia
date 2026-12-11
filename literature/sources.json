@@ -1,37 +1,305 @@
 {
   "_about": "Fixed list of sources the weekly literature fetch reads. Edit this file to add or drop a journal or feed. tier 1 = flagship, 2 = core, 3 = secondary. filter 'all' keeps every research article; 'topic' keeps only anaesthesia/perioperative/pain/critical-care relevant ones (needed for general journals).",
   "journals": [
-    {"name": "BJA", "ta": "Br J Anaesth", "issn": ["0007-0912", "1471-6771"], "tier": 1, "group": "anaesthesia", "filter": "all"},
-    {"name": "Anaesthesia", "ta": "Anaesthesia", "issn": ["0003-2409", "1365-2044"], "tier": 1, "group": "anaesthesia", "filter": "all"},
-    {"name": "Anesthesiology", "ta": "Anesthesiology", "issn": ["0003-3022", "1528-1175"], "tier": 1, "group": "anaesthesia", "filter": "all"},
-    {"name": "Anesthesia & Analgesia", "ta": "Anesth Analg", "issn": ["0003-2999", "1526-7598"], "tier": 1, "group": "anaesthesia", "filter": "all"},
-    {"name": "European Journal of Anaesthesiology", "ta": "Eur J Anaesthesiol", "issn": ["0265-0215", "1365-2346"], "tier": 2, "group": "anaesthesia", "filter": "all"},
-    {"name": "Regional Anesthesia & Pain Medicine", "ta": "Reg Anesth Pain Med", "issn": ["1098-7339", "1532-8651"], "tier": 2, "group": "anaesthesia", "filter": "all"},
-    {"name": "Anaesthesia and Intensive Care", "ta": "Anaesth Intensive Care", "issn": ["0310-057X", "1448-0271"], "tier": 2, "group": "anaesthesia", "filter": "all"},
-    {"name": "Canadian Journal of Anesthesia", "ta": "Can J Anaesth", "issn": ["0832-610X", "1496-8975"], "tier": 2, "group": "anaesthesia", "filter": "all"},
-    {"name": "Journal of Clinical Anesthesia", "ta": "J Clin Anesth", "issn": ["0952-8180", "1873-4529"], "tier": 2, "group": "anaesthesia", "filter": "all"},
-    {"name": "International Journal of Obstetric Anesthesia", "ta": "Int J Obstet Anesth", "issn": ["0959-289X", "1532-3374"], "tier": 3, "group": "anaesthesia", "filter": "all"},
-    {"name": "Paediatric Anaesthesia", "ta": "Paediatr Anaesth", "issn": ["1155-5645", "1460-9592"], "tier": 3, "group": "anaesthesia", "filter": "all"},
-    {"name": "BJA Open", "ta": "BJA Open", "issn": ["2772-6096"], "tier": 3, "group": "anaesthesia", "filter": "all"},
-    {"name": "Anaesthesia Reports", "ta": "Anaesth Rep", "issn": ["2637-3726"], "tier": 3, "group": "anaesthesia", "filter": "all"},
-
-    {"name": "NEJM", "ta": "N Engl J Med", "issn": ["0028-4793", "1533-4406"], "tier": 1, "group": "general", "filter": "topic"},
-    {"name": "JAMA", "ta": "JAMA", "issn": ["0098-7484", "1538-3598"], "tier": 1, "group": "general", "filter": "topic"},
-    {"name": "The Lancet", "ta": "Lancet", "issn": ["0140-6736", "1474-547X"], "tier": 1, "group": "general", "filter": "topic"},
-    {"name": "BMJ", "ta": "BMJ", "issn": ["0959-8138", "1756-1833"], "tier": 1, "group": "general", "filter": "topic"},
-    {"name": "JAMA Surgery", "ta": "JAMA Surg", "issn": ["2168-6254", "2168-6262"], "tier": 2, "group": "general", "filter": "topic"},
-    {"name": "JAMA Network Open", "ta": "JAMA Netw Open", "issn": ["2574-3805"], "tier": 2, "group": "general", "filter": "topic"},
-    {"name": "Intensive Care Medicine", "ta": "Intensive Care Med", "issn": ["0342-4642", "1432-1238"], "tier": 2, "group": "general", "filter": "topic"},
-    {"name": "Critical Care Medicine", "ta": "Crit Care Med", "issn": ["0090-3493", "1530-0293"], "tier": 2, "group": "general", "filter": "topic"},
-    {"name": "Annals of Surgery", "ta": "Ann Surg", "issn": ["0003-4932", "1528-1140"], "tier": 2, "group": "general", "filter": "topic"},
-    {"name": "BJS", "ta": "Br J Surg", "issn": ["0007-1323", "1365-2168"], "tier": 2, "group": "general", "filter": "topic"}
+    {
+      "name": "BJA",
+      "ta": "Br J Anaesth",
+      "issn": [
+        "0007-0912",
+        "1471-6771"
+      ],
+      "tier": 1,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Anaesthesia",
+      "ta": "Anaesthesia",
+      "issn": [
+        "0003-2409",
+        "1365-2044"
+      ],
+      "tier": 1,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Anesthesiology",
+      "ta": "Anesthesiology",
+      "issn": [
+        "0003-3022",
+        "1528-1175"
+      ],
+      "tier": 1,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Anesthesia & Analgesia",
+      "ta": "Anesth Analg",
+      "issn": [
+        "0003-2999",
+        "1526-7598"
+      ],
+      "tier": 1,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "European Journal of Anaesthesiology",
+      "ta": "Eur J Anaesthesiol",
+      "issn": [
+        "0265-0215",
+        "1365-2346"
+      ],
+      "tier": 2,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Regional Anesthesia & Pain Medicine",
+      "ta": "Reg Anesth Pain Med",
+      "issn": [
+        "1098-7339",
+        "1532-8651"
+      ],
+      "tier": 2,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Anaesthesia and Intensive Care",
+      "ta": "Anaesth Intensive Care",
+      "issn": [
+        "0310-057X",
+        "1448-0271"
+      ],
+      "tier": 2,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Canadian Journal of Anesthesia",
+      "ta": "Can J Anaesth",
+      "issn": [
+        "0832-610X",
+        "1496-8975"
+      ],
+      "tier": 2,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Journal of Clinical Anesthesia",
+      "ta": "J Clin Anesth",
+      "issn": [
+        "0952-8180",
+        "1873-4529"
+      ],
+      "tier": 2,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "International Journal of Obstetric Anesthesia",
+      "ta": "Int J Obstet Anesth",
+      "issn": [
+        "0959-289X",
+        "1532-3374"
+      ],
+      "tier": 3,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Paediatric Anaesthesia",
+      "ta": "Paediatr Anaesth",
+      "issn": [
+        "1155-5645",
+        "1460-9592"
+      ],
+      "tier": 3,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "BJA Open",
+      "ta": "BJA Open",
+      "issn": [
+        "2772-6096"
+      ],
+      "tier": 3,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "Anaesthesia Reports",
+      "ta": "Anaesth Rep",
+      "issn": [
+        "2637-3726"
+      ],
+      "tier": 3,
+      "group": "anaesthesia",
+      "filter": "all"
+    },
+    {
+      "name": "NEJM",
+      "ta": "N Engl J Med",
+      "issn": [
+        "0028-4793",
+        "1533-4406"
+      ],
+      "tier": 1,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "JAMA",
+      "ta": "JAMA",
+      "issn": [
+        "0098-7484",
+        "1538-3598"
+      ],
+      "tier": 1,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "The Lancet",
+      "ta": "Lancet",
+      "issn": [
+        "0140-6736",
+        "1474-547X"
+      ],
+      "tier": 1,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "BMJ",
+      "ta": "BMJ",
+      "issn": [
+        "0959-8138",
+        "1756-1833"
+      ],
+      "tier": 1,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "JAMA Surgery",
+      "ta": "JAMA Surg",
+      "issn": [
+        "2168-6254",
+        "2168-6262"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "JAMA Network Open",
+      "ta": "JAMA Netw Open",
+      "issn": [
+        "2574-3805"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "Intensive Care Medicine",
+      "ta": "Intensive Care Med",
+      "issn": [
+        "0342-4642",
+        "1432-1238"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "Critical Care Medicine",
+      "ta": "Crit Care Med",
+      "issn": [
+        "0090-3493",
+        "1530-0293"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "Annals of Surgery",
+      "ta": "Ann Surg",
+      "issn": [
+        "0003-4932",
+        "1528-1140"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "BJS",
+      "ta": "Br J Surg",
+      "issn": [
+        "0007-1323",
+        "1365-2168"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    }
   ],
   "feeds": [
-    {"name": "TGA safety alerts", "url": "https://www.tga.gov.au/feeds/alert/safety-alerts.xml", "kind": "safety", "filter": "all"},
-    {"name": "TGA medicine shortage alerts", "url": "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml", "kind": "supply", "filter": "all"},
-    {"name": "TGA product recalls", "url": "https://www.tga.gov.au/feeds/alert/product-recalls.xml", "kind": "safety", "filter": "relevant"},
-    {"name": "TGA news", "url": "https://www.tga.gov.au/feeds/article/news.xml", "kind": "news", "filter": "relevant"},
-    {"name": "FDA MedWatch safety alerts", "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml", "kind": "safety", "filter": "relevant"},
-    {"name": "FDA recalls", "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml", "kind": "safety", "filter": "relevant"}
+    {
+      "name": "TGA safety alerts",
+      "url": "https://www.tga.gov.au/feeds/alert/safety-alerts.xml",
+      "kind": "safety",
+      "filter": "all",
+      "fallbackUrls": [
+        "https://tga.gov.au/feeds/alert/safety-alerts.xml"
+      ]
+    },
+    {
+      "name": "TGA medicine shortage alerts",
+      "url": "https://www.tga.gov.au/feeds/alert/medicine-shortage-alerts.xml",
+      "kind": "supply",
+      "filter": "all",
+      "fallbackUrls": [
+        "https://tga.gov.au/feeds/alert/medicine-shortage-alerts.xml"
+      ]
+    },
+    {
+      "name": "TGA product recalls",
+      "url": "https://www.tga.gov.au/feeds/alert/product-recalls.xml",
+      "kind": "safety",
+      "filter": "relevant",
+      "fallbackUrls": [
+        "https://tga.gov.au/feeds/alert/product-recalls.xml"
+      ]
+    },
+    {
+      "name": "TGA news",
+      "url": "https://www.tga.gov.au/feeds/article/news.xml",
+      "kind": "news",
+      "filter": "relevant",
+      "fallbackUrls": [
+        "https://tga.gov.au/feeds/article/news.xml"
+      ]
+    },
+    {
+      "name": "FDA MedWatch safety alerts",
+      "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+      "kind": "safety",
+      "filter": "relevant"
+    },
+    {
+      "name": "FDA recalls",
+      "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml",
+      "kind": "safety",
+      "filter": "relevant"
+    }
   ]
 }
