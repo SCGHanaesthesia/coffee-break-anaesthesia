@@ -40,8 +40,9 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
+      LIT_PROGRESS_FILE: /tmp/literature-progress.txt
       NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
       CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
     steps:
@@ -64,6 +65,17 @@ jobs:
           [ -n "$WINDOW_FROM" ] && args+=(--from "$WINDOW_FROM")
           [ -n "$WINDOW_TO" ] && args+=(--to "$WINDOW_TO")
           python3 tools/fetch_literature.py --github-annotations "${args[@]}"
+
+      - name: Show progress log
+        if: always()
+        run: |
+          f="$LIT_PROGRESS_FILE"
+          if [ -s "$f" ]; then
+            msg=$(tail -n 60 "$f" | sed 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
+            echo "::notice title=Progress log::$msg"
+          else
+            echo "::notice title=Progress log::No progress was logged."
+          fi
 
       - name: Commit to main
         if: github.event_name != 'pull_request'

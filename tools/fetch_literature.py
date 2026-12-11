@@ -42,11 +42,27 @@ UA = "coffee-break-digest/1.0 (+https://github.com/SCGHanaesthesia/coffee-break-
 LATE_LOOKBACK_DAYS = 21   # how far back an online-first date may be for a newly indexed paper
 FULL_DETAIL_LIMIT = 120   # papers kept with abstracts; the rest are listed briefly
 KEEP_WEEKLY_FILES = 12
+TIME_BUDGET_S = 11 * 60    # stop starting new requests after this, so the job always finishes and reports
+STARTED = time.monotonic()
+PROGRESS_FILE = os.environ.get("LIT_PROGRESS_FILE")
+
+
+def over_budget():
+    return time.monotonic() - STARTED > TIME_BUDGET_S
+
+
+def progress(msg):
+    """Log a line with elapsed seconds to stderr (and to a file a later workflow step can show)."""
+    line = f"[{time.monotonic() - STARTED:6.1f}s] {msg}"
+    print(line, file=sys.stderr, flush=True)
+    if PROGRESS_FILE:
+        with open(PROGRESS_FILE, "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
 
 # --------------------------------------------------------------------------- HTTP
 
 
-def http_get(url, accept="application/json", tries=4, timeout=40):
+def http_get(url, accept="application/json", tries=3, timeout=25):
     last = None
     for attempt in range(tries):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
@@ -511,6 +527,10 @@ def build(window_from, window_to, sources, log):
     cross = {}
     for j in journals:
         st = status.setdefault(f"Crossref · {j['name']}", {})
+        if over_budget():
+            st.update(ok=False, error="skipped: time budget used up")
+            continue
+        t0 = time.monotonic()
         try:
             for rec in crossref_journal(j, since, window_to, st):
                 if rec["doi"]:
@@ -519,24 +539,34 @@ def build(window_from, window_to, sources, log):
             st["ok"] = True
         except Exception as e:  # noqa: BLE001
             st.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
+        st["seconds"] = round(time.monotonic() - t0, 1)
+        progress(f"Crossref {j['name']}: {st.get('count', 0)} DOIs, {st['seconds']}s, ok={st.get('ok')}")
         time.sleep(0.2)
     log(f"Crossref: {len(cross)} DOIs across {len(journals)} journals")
 
     # 2. PubMed: everything entered in the window, plus PubMed records for Crossref DOIs
     pm = {}
     st = status.setdefault("PubMed", {})
+    t0 = time.monotonic()
     try:
         pmids = pubmed_search(journals, window_from, window_to)
+        progress(f"PubMed search: {len(pmids)} PMIDs")
         recs = pubmed_fetch(pmids)
+        progress(f"PubMed fetch: {len(recs)} records")
         found = {r["doi"] for r in recs if r["doi"]}
-        missing = [d for d in cross if d not in found]
-        recs += pubmed_by_doi(missing)
+        # Only look up Crossref DOIs that could still count (online in the window); older ones are
+        # covered by the entry-date search above.
+        missing = [d for d, c in cross.items() if d not in found and c["onlineDate"] and c["onlineDate"] >= window_from]
+        if not over_budget():
+            recs += pubmed_by_doi(missing)
+            progress(f"PubMed DOI lookups for {len(missing)} new Crossref DOIs done")
         for r in recs:
             key = r["doi"] or f"pmid:{r['pmid']}"
             pm[key] = r
         st.update(ok=True, count=len(pm))
     except Exception as e:  # noqa: BLE001
         st.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
+    st["seconds"] = round(time.monotonic() - t0, 1)
     log(f"PubMed: {len(pm)} records")
 
     # 3. Merge on DOI
@@ -602,6 +632,9 @@ def build(window_from, window_to, sources, log):
     # 5. Europe PMC abstracts for anything still missing one (capped)
     st = status.setdefault("Europe PMC", {"ok": True, "count": 0})
     for p in [x for x in kept if not x["abstract"] and x["doi"]][:150]:
+        if over_budget():
+            st["note"] = "stopped early: time budget"
+            break
         try:
             ab, pts = europepmc_abstract(p["doi"])
             if ab:
@@ -646,6 +679,7 @@ def fetch_alerts(sources, window_from, window_to, status):
     out = []
     for f in sources["feeds"]:
         st = status.setdefault(f"Feed · {f['name']}", {})
+        t0 = time.monotonic()
         try:
             items = parse_feed(http_get(f["url"], accept="application/rss+xml, application/xml, text/xml, */*"))
             n = 0
@@ -660,6 +694,8 @@ def fetch_alerts(sources, window_from, window_to, status):
             st.update(ok=True, items=len(items), inWindow=n)
         except Exception as e:  # noqa: BLE001
             st.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
+        st["seconds"] = round(time.monotonic() - t0, 1)
+        progress(f"Feed {f['name']}: ok={st.get('ok')} {st['seconds']}s")
     out.sort(key=lambda a: (not a["anaesthesiaRelevant"], a["kind"], a["date"]), reverse=False)
     return out
 
@@ -700,7 +736,7 @@ def main():
     if args.wto:
         wto = dt.date.fromisoformat(args.wto)
     sources = json.load(open(os.path.join(LIT_DIR, "sources.json"), encoding="utf-8"))
-    log = lambda m: print(m, file=sys.stderr)  # noqa: E731
+    log = progress
     log(f"Window {wfrom} to {wto} (Perth)")
 
     papers, dropped, status = build(wfrom, wto, sources, log)
