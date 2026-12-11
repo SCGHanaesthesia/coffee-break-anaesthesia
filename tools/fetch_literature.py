@@ -44,7 +44,8 @@ UA = "coffee-break-digest/1.0 (+https://github.com/SCGHanaesthesia/coffee-break-
 LATE_LOOKBACK_DAYS = 21   # how far back an online-first date may be for a newly indexed paper
 FULL_DETAIL_LIMIT = 120   # papers kept with abstracts; the rest are listed briefly
 KEEP_WEEKLY_FILES = 12
-TIME_BUDGET_S = 11 * 60    # stop starting new requests after this, so the job always finishes and reports
+TIME_BUDGET_S = 8 * 60     # stop starting new requests after this, so the job always finishes and reports
+EUROPEPMC_BUDGET_S = 90    # Europe PMC is often slow or down from GitHub; never let it eat the run
 STARTED = time.monotonic()
 PROGRESS_FILE = os.environ.get("LIT_PROGRESS_FILE")
 
@@ -471,7 +472,8 @@ def pubmed_by_doi(dois):
 
 def europepmc_abstract(doi):
     q = urllib.parse.urlencode({"query": f'DOI:"{doi}"', "resultType": "core", "format": "json", "pageSize": "1"})
-    data = get_json("https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + q)
+    data = json.loads(http_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + q,
+                               tries=1, timeout=15).decode("utf-8"))
     res = data.get("resultList", {}).get("result", [])
     if res and res[0].get("abstractText"):
         r = res[0]
@@ -761,12 +763,16 @@ def build(window_from, window_to, sources, log):
 
     st = status.setdefault("Europe PMC", {"ok": True, "count": 0, "errors": 0})
     misses = 0
+    epmc_t0 = time.monotonic()
     for p in [x for x in kept if not x["abstract"] and x["doi"]][:150]:
         if over_budget():
             st["note"] = "stopped early: time budget"
             break
-        if misses >= 5:
-            st.update(ok=False, note="stopped after 5 errors in a row")
+        if time.monotonic() - epmc_t0 > EUROPEPMC_BUDGET_S:
+            st["note"] = f"stopped after {EUROPEPMC_BUDGET_S}s"
+            break
+        if misses >= 2:
+            st.update(ok=False, note="stopped after 2 errors in a row")
             break
         try:
             ab, pts = europepmc_abstract(p["doi"])
@@ -780,6 +786,8 @@ def build(window_from, window_to, sources, log):
             st["errors"] += 1
             st["lastError"] = f"{type(e).__name__}: {e}"[:200]
         time.sleep(0.25)
+    progress(f"Europe PMC: {st.get('count', 0)} abstracts, {st.get('errors', 0)} errors, "
+             f"{round(time.monotonic() - epmc_t0, 1)}s {st.get('note', '')}".rstrip())
 
     # 6. Score and tag
     for p in kept:
