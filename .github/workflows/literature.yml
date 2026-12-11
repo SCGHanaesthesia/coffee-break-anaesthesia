@@ -7,8 +7,8 @@
 # Schedule: Sunday 18:30 UTC = Monday 02:30 Perth, about three hours before the writing run (05:45).
 # GitHub can start scheduled jobs late at busy times; three hours leaves room for that.
 #
-# On a pull request that touches the fetcher, it does a dry run (fetch and report, commit nothing) and
-# posts the summary as notices on the run, so a change can be checked against the live sources.
+# On a pull request that touches the fetcher, it fetches from the live sources and builds a preview of
+# the backup issue, posting both as notices on the run, but commits nothing.
 
 name: Weekly literature fetch
 
@@ -27,8 +27,11 @@ on:
     paths:
       - "tools/fetch_literature.py"
       - "tools/test_fetch_literature.py"
+      - "tools/build_backup_issue.py"
+      - "tools/test_backup_issue.py"
       - "literature/sources.json"
       - ".github/workflows/literature.yml"
+      - ".github/workflows/backup-issue.yml"
 
 permissions:
   contents: write
@@ -51,11 +54,17 @@ jobs:
       - name: Offline tests
         env:
           LIT_PROGRESS_FILE: ""
-        run: python3 tools/test_fetch_literature.py
+        run: |
+          python3 tools/test_fetch_literature.py
+          python3 tools/test_backup_issue.py
 
-      - name: Dry run against live sources (pull requests)
+      - name: Live fetch, nothing committed (pull requests)
         if: github.event_name == 'pull_request'
-        run: python3 tools/fetch_literature.py --dry-run --github-annotations
+        run: python3 tools/fetch_literature.py --github-annotations
+
+      - name: Preview the backup issue, nothing committed (pull requests)
+        if: github.event_name == 'pull_request'
+        run: python3 tools/build_backup_issue.py --dry-run --force --github-annotations
 
       - name: Fetch this week's candidates
         if: github.event_name != 'pull_request'

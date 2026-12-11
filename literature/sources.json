@@ -1,5 +1,5 @@
 {
-  "_about": "Fixed list of sources the weekly literature fetch reads. Edit this file to add or drop a journal or feed. tier 1 = flagship, 2 = core, 3 = secondary. filter 'all' keeps every research article; 'topic' keeps only anaesthesia/perioperative/pain/critical-care relevant ones (needed for general journals).",
+  "_about": "Fixed list of sources the weekly literature fetch reads. Edit this file to add or drop a journal or feed. tier 1 = flagship, 2 = core, 3 = secondary. filter 'all' keeps every research article; 'topic' keeps only anaesthesia/perioperative/pain/critical-care relevant ones (needed for general journals). group 'icu' journals are kept in full like anaesthesia journals.",
   "journals": [
     {
       "name": "BJA",
@@ -214,9 +214,9 @@
         "0342-4642",
         "1432-1238"
       ],
-      "tier": 2,
-      "group": "general",
-      "filter": "topic"
+      "tier": 1,
+      "group": "icu",
+      "filter": "all"
     },
     {
       "name": "Critical Care Medicine",
@@ -226,8 +226,8 @@
         "1530-0293"
       ],
       "tier": 2,
-      "group": "general",
-      "filter": "topic"
+      "group": "icu",
+      "filter": "all"
     },
     {
       "name": "Annals of Surgery",
@@ -246,6 +246,93 @@
       "issn": [
         "0007-1323",
         "1365-2168"
+      ],
+      "tier": 2,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "Critical Care",
+      "ta": "Crit Care",
+      "issn": [
+        "1364-8535",
+        "1466-609X"
+      ],
+      "tier": 2,
+      "group": "icu",
+      "filter": "all"
+    },
+    {
+      "name": "Critical Care and Resuscitation",
+      "ta": "Crit Care Resusc",
+      "issn": [
+        "1441-2772",
+        "2652-9335"
+      ],
+      "tier": 3,
+      "group": "icu",
+      "filter": "all"
+    },
+    {
+      "name": "Annals of Intensive Care",
+      "ta": "Ann Intensive Care",
+      "issn": [
+        "2110-5820"
+      ],
+      "tier": 3,
+      "group": "icu",
+      "filter": "all"
+    },
+    {
+      "name": "Journal of Critical Care",
+      "ta": "J Crit Care",
+      "issn": [
+        "0883-9441",
+        "1557-8615"
+      ],
+      "tier": 3,
+      "group": "icu",
+      "filter": "all"
+    },
+    {
+      "name": "Resuscitation",
+      "ta": "Resuscitation",
+      "issn": [
+        "0300-9572",
+        "1873-1570"
+      ],
+      "tier": 2,
+      "group": "icu",
+      "filter": "all"
+    },
+    {
+      "name": "American Journal of Respiratory and Critical Care Medicine",
+      "ta": "Am J Respir Crit Care Med",
+      "issn": [
+        "1073-449X",
+        "1535-4970"
+      ],
+      "tier": 1,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "The Lancet Respiratory Medicine",
+      "ta": "Lancet Respir Med",
+      "issn": [
+        "2213-2600",
+        "2213-2619"
+      ],
+      "tier": 1,
+      "group": "general",
+      "filter": "topic"
+    },
+    {
+      "name": "Chest",
+      "ta": "Chest",
+      "issn": [
+        "0012-3692",
+        "1931-3543"
       ],
       "tier": 2,
       "group": "general",
@@ -301,5 +388,9 @@
       "kind": "safety",
       "filter": "relevant"
     }
-  ]
+  ],
+  "preprints": {
+    "medrxiv": true,
+    "_about": "medRxiv preprints in the anaesthesia, intensive care and pain medicine categories, scored 10 points lower and labelled as preprints."
+  }
 }

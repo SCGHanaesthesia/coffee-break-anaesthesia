@@ -15,7 +15,8 @@ teaches and examines). The issue should be a genuine 10-minute coffee-break read
 
 The weekly run has nobody there to approve website visits, so it doesn't browse. Everything it needs is fetched
 beforehand by the **weekly literature fetch** (`.github/workflows/literature.yml`, Monday 02:30 Perth on GitHub's
-servers), which reads PubMed, Crossref, Europe PMC and the TGA and FDA feeds listed in `literature/sources.json`.
+servers), which reads Crossref, PubMed, OpenAlex, Europe PMC, medRxiv and the TGA and FDA feeds listed in
+`literature/sources.json` (anaesthesia, intensive care and the main general and surgical journals).
 
 1. Open `literature/latest.json`. Check that its `window` matches this issue's window and that `generated` is from
    today or yesterday. If it's missing or stale, carry on with what it has, and say plainly in `coverage` that this
@@ -25,7 +26,9 @@ servers), which reads PubMed, Crossref, Europe PMC and the TGA and FDA feeds lis
    size; the reasons are in `why`), newest first within a score. Use `byTopic` to keep a spread across topics, so one
    busy area doesn't fill the issue. `alsoSeen` lists lower-ranked titles without abstracts; use one only if its title
    alone is clearly worth a quick hit. Papers marked "newly indexed" went online before the window but only reached
-   PubMed in it: they can run once, with their real online date in `dateNote`.
+   PubMed in it: they can run once, with their real online date in `dateNote`. Items whose design starts with
+   "Preprint" are medRxiv preprints: use one only if it is clearly important, put "Preprint, not peer reviewed" in
+   `trust`, and never give it the verdict `change`.
 4. **Safety & supply:** choose from `alerts` (TGA safety alerts, shortage alerts, recalls and news; FDA MedWatch and
    recalls). `anaesthesiaRelevant` is a keyword match, so judge each one yourself. TGA shortage alerts cover the
    notable shortages, not every entry in the TGA shortage database.
@@ -33,6 +36,10 @@ servers), which reads PubMed, Crossref, Europe PMC and the TGA and FDA feeds lis
    "Guideline/consensus"). For college and society news (ANZCA, ASA, NZSA, RCoA, Association of Anaesthetists,
    ESAIC, DAS, OAA) and meeting dates, web search is fine, but **don't fetch web pages**: a page fetch can stop and
    wait for approval. If any tool asks for approval, skip it and note the gap in `coverage`.
+
+If this run fails or doesn't publish, `tools/build_backup_issue.py` publishes a plain ranked list at midday
+Monday Perth time (`.github/workflows/backup-issue.yml`), so the reader still gets something. It does nothing if
+an issue went out in the last 5 days.
 
 ## 3. What makes the cut
 

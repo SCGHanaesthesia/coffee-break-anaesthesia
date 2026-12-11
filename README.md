@@ -11,19 +11,25 @@ A weekly, coffee-break-length digest of anaesthesia research, safety and supply 
 - **`tools/build_feed.py`** validates the issues and rebuilds `feed.json`.
 - **`tools/fetch_literature.py`** fetches and ranks each week's candidate papers and alerts into `literature/`
   (offline checks: `python3 tools/test_fetch_literature.py`).
+- **`tools/build_backup_issue.py`** publishes a plain ranked issue if the written one hasn't arrived by Monday noon
+  (offline checks: `python3 tools/test_backup_issue.py`).
 
 ## How it works
 
 1. At 02:30 every Monday (Perth time), the **weekly literature fetch** GitHub Action
-   (`.github/workflows/literature.yml`) runs `tools/fetch_literature.py`. It reads PubMed, Crossref, Europe PMC and the
-   TGA and FDA feeds in `literature/sources.json`, ranks the week's papers, and commits `literature/latest.json`.
-   It needs no approvals and no keys. It can also be run by hand from the repo's Actions tab ("Run workflow").
+   (`.github/workflows/literature.yml`) runs `tools/fetch_literature.py`. It reads Crossref, PubMed, OpenAlex, Europe PMC,
+   medRxiv and the TGA and FDA feeds in `literature/sources.json` (31 anaesthesia, intensive care, general and
+   surgical journals), ranks the week's papers by study design, journal and size, and commits `literature/latest.json`.
+   It needs no approvals, no keys and costs nothing. It can also be run by hand from the repo's Actions tab ("Run workflow").
 2. At 05:45, a scheduled Claude task reads `literature/latest.json`, writes `issues/<date>.json` following
    `docs/EDITORIAL.md`, runs `tools/build_feed.py`, and pushes to `main`. It's told not to fetch web pages, which is
-   what used to stop and wait for permission.
-3. The app checks `feed.json` about every hour in the background. When a new issue appears, it saves it on the phone and
+   what used to stop and wait for permission. This runs under the Claude plan, with no separate bill.
+3. At 12:00, the **backup issue** Action (`.github/workflows/backup-issue.yml`) checks whether an issue went out.
+   If not, `tools/build_backup_issue.py` publishes a plain ranked list (titles, short abstract excerpts, safety
+   notices, no summaries), clearly labelled as a backup. If the issue already went out, it does nothing.
+4. The app checks `feed.json` about every hour in the background. When a new issue appears, it saves it on the phone and
    posts a notification. Old issues stay on the phone, so the archive and search work offline.
-4. If no new issue has arrived after 9 days, the app sends a low-priority "hasn't arrived" notification.
+5. If no new issue has arrived after 9 days, the app sends a low-priority "hasn't arrived" notification.
 
 ## Rebuilding the app
 

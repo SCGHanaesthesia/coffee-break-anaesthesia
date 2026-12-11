@@ -7,7 +7,9 @@ to browse the web:
 
   * Crossref    - newest DOIs per journal ISSN, dated by online-first registration
   * PubMed      - abstracts, publication types and MeSH via NCBI E-utilities
-  * Europe PMC  - abstract fallback for papers PubMed hasn't indexed yet
+  * OpenAlex    - abstract fallback for papers PubMed hasn't indexed yet
+  * Europe PMC  - second abstract fallback
+  * medRxiv     - preprints in anaesthesia, intensive care and pain medicine (labelled as preprints)
   * RSS         - TGA and FDA alerts, recalls, shortages and news
 
 Output: literature/<run date>.json and literature/latest.json (same content), with papers
@@ -499,6 +501,71 @@ def openalex_abstracts(dois):
     return out
 
 
+# --------------------------------------------------------------------------- medRxiv
+
+MEDRXIV_CATEGORY_RE = re.compile(r"an(a)?esthe|intensive care|critical care|pain medicine", re.I)
+PREPRINT_PENALTY = 10
+
+
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 0
+
+
+def medrxiv_preprints(since, until, status):
+    """medRxiv preprints posted in [since, until] in the anaesthesia, ICU and pain categories.
+
+    Uses the public bioRxiv/medRxiv API (100 records a page). Keeps the newest version of each DOI.
+    """
+    out = {}
+    cursor, total = 0, None
+    for _page in range(40):
+        if over_budget():
+            status["note"] = "stopped early: time budget"
+            break
+        data = get_json(f"https://api.biorxiv.org/details/medrxiv/{since}/{until}/{cursor}")
+        msg = (data.get("messages") or [{}])[0]
+        coll = data.get("collection") or []
+        if total is None:
+            try:
+                total = int(msg.get("total", 0))
+            except (TypeError, ValueError):
+                total = 0
+        for r in coll:
+            if not MEDRXIV_CATEGORY_RE.search(r.get("category") or ""):
+                continue
+            doi = norm_doi(r.get("doi"))
+            if not doi:
+                continue
+            try:
+                posted = dt.date.fromisoformat((r.get("date") or "")[:10])
+            except ValueError:
+                posted = None
+            prev = out.get(doi)
+            if prev and _int(prev["version"]) >= _int(r.get("version")):
+                continue
+            authors = (r.get("authors") or "").split(";")
+            first = authors[0].split(",")[0].strip() if authors and authors[0].strip() else ""
+            out[doi] = {
+                "doi": doi,
+                "title": clean(r.get("title")),
+                "abstract": clean(r.get("abstract")),
+                "postedDate": posted,
+                "version": r.get("version"),
+                "category": r.get("category"),
+                "authors": (first + (" et al." if len(authors) > 1 else "")) if first else "",
+            }
+        cursor += len(coll)
+        if not coll or cursor >= (total or 0):
+            break
+        time.sleep(0.3)
+    status["count"] = len(out)
+    status["scanned"] = cursor
+    return list(out.values())
+
+
 # --------------------------------------------------------------------------- RSS
 
 
@@ -625,6 +692,29 @@ def build(window_from, window_to, sources, log):
             "mesh": (p or {}).get("mesh") or [],
         }
 
+    # 3b. medRxiv preprints (their own category filter; marked so they are never mistaken for papers)
+    st = status.setdefault("medRxiv", {})
+    t0 = time.monotonic()
+    if sources.get("preprints", {}).get("medrxiv", True) and not over_budget():
+        try:
+            for r in medrxiv_preprints(window_from, window_to, st):
+                if r["doi"] in papers:
+                    continue
+                papers[r["doi"]] = {
+                    "doi": r["doi"], "pmid": None, "title": r["title"],
+                    "journal": "medRxiv (preprint)", "journalTier": 3, "group": "preprint", "filter": "all",
+                    "onlineDate": r["postedDate"], "entrezDate": None, "authors": r["authors"],
+                    "abstract": r["abstract"], "abstractSource": "medRxiv" if r["abstract"] else None,
+                    "pubTypes": ["Preprint"], "mesh": [], "preprintCategory": r["category"],
+                }
+            st["ok"] = True
+        except Exception as e:  # noqa: BLE001
+            st.update(ok=False, error=f"{type(e).__name__}: {e}"[:200])
+    else:
+        st.update(ok=True, note="skipped")
+    st["seconds"] = round(time.monotonic() - t0, 1)
+    progress(f"medRxiv: {st.get('count', 0)} preprints in scope, ok={st.get('ok')}")
+
     # 4. Keep papers new to the reader in this window
     featured_dois, featured_titles, offered = featured_history()
     kept, dropped = [], {"notInWindow": 0, "nonResearch": 0, "offTopic": 0, "alreadyFeatured": 0, "offeredBefore": 0}
@@ -707,6 +797,10 @@ def build(window_from, window_to, sources, log):
         if p["group"] == "general" and p["journalTier"] == 1:
             score += 10
             why.append("anaesthesia-relevant paper in a major general journal")
+        if p["group"] == "preprint":
+            score -= PREPRINT_PENALTY
+            why.append("preprint, not peer reviewed")
+            label = "Preprint · " + label
         if RETRACTION_RE.search(p["title"]):
             score += 25
             why.append("retraction/expression of concern")

@@ -80,6 +80,17 @@ RSS = """<?xml version="1.0"?><rss><channel>
 </channel></rss>"""
 
 
+MEDRXIV = {"messages": [{"status": "ok", "count": 3, "total": 3}], "collection": [
+    {"doi": "10.1101/2026.12.09.26300001", "title": "Haloperidol for delirium in critically ill adults: a multicentre randomised trial",
+     "authors": "Nguyen, A.; Brown, B.", "date": "2026-12-09", "version": "1", "category": "intensive care and critical care medicine",
+     "abstract": "We randomised 1,200 patients across 15 ICUs."},
+    {"doi": "10.1101/2026.12.09.26300001", "title": "Haloperidol for delirium in critically ill adults: a multicentre randomised trial (v2)",
+     "authors": "Nguyen, A.; Brown, B.", "date": "2026-12-10", "version": "2", "category": "intensive care and critical care medicine",
+     "abstract": "We randomised 1,200 patients across 15 ICUs. Updated."},
+    {"doi": "10.1101/2026.12.10.26300002", "title": "Gut microbiome and dementia", "authors": "Doe, J.",
+     "date": "2026-12-10", "version": "1", "category": "neurology", "abstract": "..."}]}
+
+
 def fake_http_get(url, accept="application/json", tries=4, timeout=40):
     u = urllib.parse.urlparse(url)
     q = urllib.parse.parse_qs(u.query)
@@ -102,6 +113,8 @@ def fake_http_get(url, accept="application/json", tries=4, timeout=40):
         return json.dumps({"results": res}).encode()
     if "europepmc" in u.netloc or "ebi.ac.uk" in u.netloc:
         return json.dumps({"resultList": {"result": []}}).encode()
+    if u.netloc == "api.biorxiv.org":
+        return json.dumps(MEDRXIV if u.path.endswith("/0") else {"messages": [{}], "collection": []}).encode()
     if u.netloc.endswith("tga.gov.au") or u.netloc.endswith("fda.gov"):
         return RSS.encode()
     raise AssertionError("unexpected URL " + url)
@@ -134,6 +147,11 @@ def main():
     check("topics tagged", "Geriatric & cognition" in by.get("10.1213/ane.0000000000009999", {}).get("topics", []))
     check("RCT airway topic", by.get("10.1016/j.bja.2026.12.001", {}).get("topics", [""])[0] == "Airway")
     check("OpenAlex abstract rebuilt for a paper with none", by.get("10.1056/nejmoa2600002", {}).get("abstract") == "Rebuilt abstract.")
+    pre = by.get("10.1101/2026.12.09.26300001", {})
+    check("medRxiv ICU preprint kept, newest version", pre.get("title", "").endswith("(v2)"))
+    check("medRxiv preprint labelled and penalised", pre.get("design", "").startswith("Preprint · RCT") and "preprint, not peer reviewed" in pre.get("why", []))
+    check("medRxiv preprint ranked below the matching peer-reviewed RCT", pre.get("score", 99) < by["10.1016/j.bja.2026.12.001"]["score"])
+    check("medRxiv out-of-scope category dropped", "10.1101/2026.12.10.26300002" not in by)
     check("drop counts recorded", dropped["nonResearch"] >= 2 and dropped["offTopic"] >= 1)
 
     # General-journal titles seen in the first live run: off-topic ones must not pass the title filter.
