@@ -3,3 +3,4 @@ app/assets/seed.json
 *.keystore
 *.idsig
 __pycache__/
+work/
