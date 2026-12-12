@@ -1,0 +1,29 @@
+name: Missed issue watchdog
+# Runs every Tuesday at 10am Perth time. If Monday's issue didn't arrive, it opens a GitHub issue,
+# which emails everyone watching the repository.
+on:
+  schedule:
+    - cron: "0 2 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open an issue if the newest issue is more than 8 days old
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(python3 -c "import json; print(json.load(open('index.json'))['issues'][0]['id'])")
+          age=$(( ( $(date -u +%s) - $(date -u -d "$latest" +%s) ) / 86400 ))
+          echo "Newest issue is $latest, $age day(s) old"
+          if [ "$age" -gt 8 ]; then
+            title="No Coffee Break issue since $latest"
+            if [ -z "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+                --body "The newest issue is dated $latest ($age days ago). The Monday run probably failed or decided not to publish. Check the scheduled task's last run."
+            fi
+          fi
